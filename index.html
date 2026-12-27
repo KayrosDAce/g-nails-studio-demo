@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G. Nails Studio | Бишкек</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#F7F4EF',
+            stoneSoft: '#EFEAE2',
+            stoneLine: '#DDD5C9',
+            espresso: '#191614',
+            taupe: '#7A6C5D',
+            accent: '#A38A72'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #F7F4EF;
+      color: #191614;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .editorial-grid {
+      background-image:
+        linear-gradient(to right, rgba(25, 22, 20, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(25, 22, 20, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .drawer-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer-backdrop.open .drawer-panel {
+      transform: translateX(0);
+    }
+  </style>
+</head>
+<body class="bg-ivory text-espresso selection:bg-espresso selection:text-ivory">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-ivory/95 backdrop-blur-sm border-b border-stoneLine">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-baseline gap-2 group">
+        <span class="font-serif text-2xl sm:text-[26px] tracking-[0.06em] font-medium uppercase">G. Nails Studio</span>
+        <span class="hidden sm:inline text-[11px] uppercase tracking-[0.18em] text-taupe" data-i18n="cityTag">Бишкек</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.16em] text-taupe">
+        <a href="#pricing" class="hover:text-espresso transition-colors" data-i18n="navPricing">Прайс</a>
+        <a href="#branches" class="hover:text-espresso transition-colors" data-i18n="navBranches">Филиалы</a>
+        <button type="button" id="navAiBtn" class="hover:text-espresso transition-colors uppercase tracking-[0.16em]" data-i18n="navAi">ИИ-Консультант</button>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex border border-stoneLine bg-stoneSoft/60 text-[11px] tracking-[0.14em]" role="group" aria-label="Language">
+          <button type="button" id="langRuBtn" class="px-2.5 py-1.5 font-medium transition-colors bg-espresso text-ivory">RU</button>
+          <button type="button" id="langKgBtn" class="px-2.5 py-1.5 font-medium transition-colors text-taupe hover:text-espresso">KG</button>
+        </div>
+        <button type="button" id="headerBookBtn" class="bg-espresso text-ivory text-[11px] uppercase tracking-[0.16em] px-4 py-2.5 hover:bg-taupe transition-colors" data-i18n="btnBookShort">
+          Записаться
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main id="top">
+    <section class="border-b border-stoneLine">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 px-4 sm:px-6 lg:pr-12 py-12 sm:py-16 lg:py-24 flex flex-col justify-between">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.22em] text-taupe mb-5" data-i18n="heroKicker">
+              Сеть студий маникюра в Бишкеке · @g.nails.studio
+            </p>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[62px] leading-[1.04] font-normal tracking-[-0.01em] mb-6" data-i18n="heroTitle">
+              Идеальный маникюр с онлайн-записью за 30 секунд
+            </h1>
+            <p class="text-sm sm:text-base text-taupe leading-relaxed max-w-xl mb-8" data-i18n="heroSubtitle">
+              Пять категорий мастеров от стажёра до Art Top мастера Гулайым, прозрачный прайс в сомах и удобные филиалы по Бишкеку. Ежедневно с 10:00 до 20:00.
+            </p>
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" id="heroBookBtn" class="bg-espresso text-ivory text-xs uppercase tracking-[0.18em] px-7 py-4 hover:bg-taupe transition-colors" data-i18n="heroBookCta">
+                Выбрать мастера и время
+              </button>
+              <button type="button" id="heroAiBtn" class="border border-espresso text-espresso text-xs uppercase tracking-[0.18em] px-6 py-4 hover:bg-espresso hover:text-ivory transition-colors" data-i18n="heroAiCta">
+                Спросить ИИ-ассистента
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-10 mt-10 border-t border-stoneLine">
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-medium">188K</p>
+              <p class="text-[11px] uppercase tracking-[0.14em] text-taupe mt-1" data-i18n="statFollowers">Подписчиков</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-medium">5</p>
+              <p class="text-[11px] uppercase tracking-[0.14em] text-taupe mt-1" data-i18n="statTiers">Уровней мастеров</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-medium">10–20</p>
+              <p class="text-[11px] uppercase tracking-[0.14em] text-taupe mt-1" data-i18n="statHours">Ежедневно</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Editorial Visual Panel (Bespoke Architectural SVG) -->
+        <div class="lg:col-span-5 bg-stoneSoft border-t lg:border-t-0 lg:border-l border-stoneLine editorial-grid p-8 sm:p-12 flex flex-col justify-between min-h-[340px] lg:min-h-[540px]">
+          <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-taupe">
+            <span>BISHKEK · EST. STUDIO</span>
+            <span>QR / MBANK / O!BANK</span>
+          </div>
+
+          <div class="my-8 flex items-center justify-center">
+            <svg viewBox="0 0 320 340" class="w-full max-w-[270px] h-auto" aria-hidden="true">
+              <!-- Outer Arch -->
+              <path d="M40 310 V140 A120 120 0 0 1 280 140 V310 Z" fill="#F7F4EF" stroke="#191614" stroke-width="1" />
+              <!-- Inner Arch -->
+              <path d="M68 310 V148 A92 92 0 0 1 252 148 V310" fill="none" stroke="#C8B6A6" stroke-width="1" />
+              <!-- Minimalist Nail & Botanical Silhouette -->
+              <rect x="134" y="92" width="52" height="110" rx="26" fill="#EFEAE2" stroke="#191614" stroke-width="1.2" />
+              <path d="M136 120 C148 110, 172 110, 184 120" fill="none" stroke="#191614" stroke-width="1.2" />
+              <circle cx="160" cy="152" r="2.5" fill="#A38A72" />
+              <line x1="160" y1="202" x2="160" y2="270" stroke="#191614" stroke-width="0.9" />
+              <path d="M160 236 C178 228, 192 214, 198 198" fill="none" stroke="#8C7A6B" stroke-width="0.9" />
+              <path d="M160 248 C142 240, 128 228, 122 214" fill="none" stroke="#8C7A6B" stroke-width="0.9" />
+              <!-- Monogram -->
+              <text x="160" y="294" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="14" letter-spacing="4" fill="#191614">G. NAILS</text>
+            </svg>
+          </div>
+
+          <div class="border-t border-stoneLine pt-4 pb-8 pr-32">
+            <p class="text-[11px] uppercase tracking-[0.16em] text-taupe" data-i18n="heroBadgeLabel">Популярная услуга</p>
+            <p class="font-serif text-xl mt-0.5 leading-snug" data-i18n="heroBadgeService">Гель-лак + укрепление · от 500 сом</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Pricing & Calculator Section -->
+    <section id="pricing" class="py-16 sm:py-24 border-b border-stoneLine">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.22em] text-taupe mb-3" data-i18n="pricingKicker">Прозрачный прайс-лист</p>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal" data-i18n="pricingTitle">Выберите уровень мастера</h2>
+          </div>
+          <p class="text-sm text-taupe max-w-md" data-i18n="pricingDesc">
+            Нажмите на категорию мастера и отметьте нужные процедуры, чтобы сразу увидеть точную стоимость и перейти к записи.
+          </p>
+        </div>
+
+        <!-- Master Tier Selector Tabs -->
+        <div id="tierTabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 border border-stoneLine bg-stoneSoft/40 mb-8"></div>
+
+        <!-- Two-Column Pricing Details + Estimator -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left: Active Tier Price Matrix -->
+          <div class="lg:col-span-7 border border-stoneLine bg-ivory p-6 sm:p-8">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 pb-5 mb-6 border-b border-stoneLine">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.18em] text-taupe" data-i18n="selectedCategoryLabel">Выбранная категория</p>
+                <h3 id="activeTierTitle" class="font-serif text-2xl sm:text-3xl mt-1"></h3>
+              </div>
+              <span id="activeTierBadge" class="text-[11px] uppercase tracking-[0.16em] px-3 py-1 bg-stoneSoft text-taupe border border-stoneLine"></span>
+            </div>
+
+            <div class="space-y-3">
+              <p class="text-[11px] uppercase tracking-[0.18em] text-taupe mb-2" data-i18n="baseServicesHeading">Основные процедуры (выберите одну)</p>
+              <div id="baseServiceList" class="space-y-2.5"></div>
+            </div>
+
+            <div class="mt-7 pt-6 border-t border-stoneLine">
+              <p class="text-[11px] uppercase tracking-[0.18em] text-taupe mb-3" data-i18n="addonsHeading">Дополнительно (по желанию)</p>
+              <div id="addonList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+          </div>
+
+          <!-- Right: Live Summary Card -->
+          <div class="lg:col-span-5 border border-espresso bg-espresso text-ivory p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-stoneLine/75 mb-4" data-i18n="calcHeading">Ваш расчёт</p>
+              <div class="space-y-3 text-sm border-b border-ivory/15 pb-6">
+                <div class="flex justify-between gap-4">
+                  <span class="text-stoneLine/75" data-i18n="calcMasterLabel">Мастер</span>
+                  <span id="summaryTier" class="text-right font-medium"></span>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <span class="text-stoneLine/75" data-i18n="calcServiceLabel">Процедура</span>
+                  <span id="summaryService" class="text-right font-medium"></span>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <span class="text-stoneLine/75" data-i18n="calcAddonsLabel">Дополнительно</span>
+                  <span id="summaryAddons" class="text-right font-medium"></span>
+                </div>
+              </div>
+
+              <div class="py-6 flex items-baseline justify-between gap-4">
+                <span class="text-xs uppercase tracking-[0.18em] text-stoneLine/75" data-i18n="calcTotalLabel">Итого</span>
+                <span id="summaryTotal" class="font-serif text-4xl font-normal"></span>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <button type="button" id="calcBookBtn" class="w-full bg-ivory text-espresso text-xs uppercase tracking-[0.18em] py-4 hover:bg-stoneSoft transition-colors font-medium" data-i18n="calcBookCta">
+                Записаться на эту услугу
+              </button>
+              <p class="text-[11px] text-stoneLine/70 text-center" data-i18n="calcPayNote">
+                Оплата в студии: наличные, перевод на карту или QR-оплата
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full Comparison Table for All 5 Tiers -->
+        <div class="mt-12">
+          <h3 class="font-serif text-2xl sm:text-3xl mb-4" data-i18n="fullTableTitle">Сравнение всех 5 категорий</h3>
+          <div class="overflow-x-auto border border-stoneLine">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-stoneSoft border-b border-stoneLine text-[11px] uppercase tracking-[0.14em] text-taupe">
+                  <th class="py-3.5 px-4 font-medium" data-i18n="colMaster">Мастер</th>
+                  <th class="py-3.5 px-4 font-medium" data-i18n="colExt">Наращивание</th>
+                  <th class="py-3.5 px-4 font-medium" data-i18n="colRest">Реставрация</th>
+                  <th class="py-3.5 px-4 font-medium" data-i18n="colGel">Гель-лак + укр.</th>
+                  <th class="py-3.5 px-4 font-medium" data-i18n="colFrench">Френч</th>
+                  <th class="py-3.5 px-4 font-medium" data-i18n="colDesign">Дизайн</th>
+                </tr>
+              </thead>
+              <tbody id="fullPriceTableBody" class="divide-y divide-stoneLine bg-ivory"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Branches Section -->
+    <section id="branches" class="py-16 sm:py-24 border-b border-stoneLine bg-stoneSoft/35">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.22em] text-taupe mb-3" data-i18n="branchesKicker">Бишкек · Ежедневно 10:00–20:00</p>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal" data-i18n="branchesTitle">Филиалы G. Nails Studio</h2>
+          </div>
+          <a href="tel:+996555230571" class="text-sm font-medium tracking-[0.06em] border-b border-espresso pb-1 self-start md:self-auto hover:text-taupe transition-colors">
+            +996 555 230 571
+          </a>
+        </div>
+
+        <div id="branchCards" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- AI Assistant Feature Pitch Banner -->
+    <section class="py-16 sm:py-20 bg-ivory">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="border border-stoneLine bg-stoneSoft/50 p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-taupe mb-3" data-i18n="aiBannerKicker">Умный сервис 24/7</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-normal mb-3" data-i18n="aiBannerTitle">
+              ИИ-консультант отвечает клиентам даже ночью
+            </h2>
+            <p class="text-sm text-taupe leading-relaxed max-w-2xl" data-i18n="aiBannerDesc">
+              Откройте встроенного ассистента и протестируйте, как он мгновенно подсказывает цены по всем 5 категориям мастеров, адреса филиалов в Бишкеке и помогает оформить запись на русском и кыргызском языках.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex lg:justify-end">
+            <button type="button" id="bannerAiBtn" class="bg-espresso text-ivory text-xs uppercase tracking-[0.18em] px-7 py-4 hover:bg-taupe transition-colors w-full sm:w-auto" data-i18n="aiBannerCta">
+              Протестировать ИИ-чат
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-stoneLine py-10 bg-ivory text-xs text-taupe">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <span class="font-serif text-lg text-espresso tracking-[0.06em] uppercase">G. Nails Studio</span>
+        <span class="ml-2">· Бишкек · @g.nails.studio</span>
+      </div>
+      <div class="flex flex-wrap gap-6">
+        <span data-i18n="footerHours">Ежедневно 10:00–20:00</span>
+        <a href="tel:+996555230571" class="text-espresso hover:underline">+996 555 230 571</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating AI Assistant Button -->
+  <button type="button" id="floatingAiBtn" class="fixed bottom-5 right-5 z-30 bg-espresso text-ivory border border-ivory/20 shadow-lg px-5 py-3.5 text-xs uppercase tracking-[0.16em] flex items-center gap-2.5 hover:bg-taupe transition-colors">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span data-i18n="floatingAiLabel">ИИ-Консультант</span>
+  </button>
+
+  <!-- Booking Drawer -->
+  <div id="bookingDrawer" class="drawer-backdrop fixed inset-0 z-40 bg-espresso/45 flex justify-end">
+    <div class="drawer-panel w-full max-w-md bg-ivory h-full overflow-y-auto border-l border-stoneLine flex flex-col">
+      <div class="px-6 py-5 border-b border-stoneLine flex items-center justify-between sticky top-0 bg-ivory z-10">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.2em] text-taupe" data-i18n="bookKicker">Онлайн-запись</p>
+          <h3 class="font-serif text-2xl" data-i18n="bookTitle">Запись в G. Nails Studio</h3>
+        </div>
+        <button type="button" id="closeBookingBtn" class="w-9 h-9 border border-stoneLine flex items-center justify-center text-lg hover:bg-stoneSoft transition-colors" aria-label="Close">×</button>
+      </div>
+
+      <form id="bookingForm" class="p-6 space-y-5 flex-1">
+        <div>
+          <label for="bookBranch" class="block text-[11px] uppercase tracking-[0.16em] text-taupe mb-2" data-i18n="fieldBranch">Филиал</label>
+          <select id="bookBranch" class="w-full border border-stoneLine bg-ivory px-3.5 py-3 text-sm focus:outline-none focus:border-espresso"></select>
+        </div>
+
+        <div>
+          <label for="bookTier" class="block text-[11px] uppercase tracking-[0.16em] text-taupe mb-2" data-i18n="fieldTier">Категория мастера</label>
+          <select id="bookTier" class="w-full border border-stoneLine bg-ivory px-3.5 py-3 text-sm focus:outline-none focus:border-espresso"></select>
+        </div>
+
+        <div>
+          <label for="bookService" class="block text-[11px] uppercase tracking-[0.16em] text-taupe mb-2" data-i18n="fieldService">Процедура</label>
+          <select id="bookService" class="w-full border border-stoneLine bg-ivory px-3.5 py-3 text-sm focus:outline-none focus:border-espresso"></select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="bookDate" class="block text-[11px] uppercase tracking-[0.16em] text-taupe mb-2" data-i18n="fieldDate">Дата</label>
+            <input id="bookDate" type="date" class="w-full border border-stoneLine bg-ivory px-3 py-2.5 text-sm focus:outline-none focus:border-espresso" />
+          </div>
+          <div>
+            <label for="bookTime" class="block text-[11px] uppercase tracking-[0.16em] text-taupe mb-2" data-i18n="fieldTime">Время</label>
+            <select id="bookTime" class="w-full border border-stoneLine bg-ivory px-3 py-2.5 text-sm focus:outline-none focus:border-espresso">
+              <option value="10:00">10:00</option>
+              <option value="11:30">11:30</option>
+              <option value="13:00">13:00</option>
+              <option value="14:30">14:30</option>
+              <option value="16:00">16:00</option>
+              <option value="17:30">17:30</option>
+              <option value="19:00">19:00</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="bookName" class="block text-[11px] uppercase tracking-[0.16em] text-taupe mb-2" data-i18n="fieldName">Ваше имя</label>
+          <input id="bookName" type="text" placeholder="Айдана" class="w-full border border-stoneLine bg-ivory px-3.5 py-3 text-sm focus:outline-none focus:border-espresso" />
+        </div>
+
+        <div>
+          <label for="bookPhone" class="block text-[11px] uppercase tracking-[0.16em] text-taupe mb-2" data-i18n="fieldPhone">Телефон / WhatsApp</label>
+          <input id="bookPhone" type="tel" placeholder="+996 555 000 000" class="w-full border border-stoneLine bg-ivory px-3.5 py-3 text-sm focus:outline-none focus:border-espresso" />
+        </div>
+
+        <div id="bookingError" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 px-3.5 py-2.5"></div>
+
+        <div class="bg-stoneSoft/70 border border-stoneLine p-4 flex items-baseline justify-between">
+          <span class="text-xs uppercase tracking-[0.14em] text-taupe" data-i18n="bookEstLabel">Ориентировочно</span>
+          <span id="bookEstPrice" class="font-serif text-2xl"></span>
+        </div>
+
+        <button type="submit" class="w-full bg-espresso text-ivory text-xs uppercase tracking-[0.18em] py-4 hover:bg-taupe transition-colors" data-i18n="bookSubmit">
+          Подтвердить запись
+        </button>
+      </form>
+
+      <!-- Booking Confirmation State -->
+      <div id="bookingSuccess" class="hidden p-6 flex-1 flex flex-col justify-between">
+        <div>
+          <div class="inline-block text-[11px] uppercase tracking-[0.18em] px-3 py-1 bg-emerald-900 text-ivory mb-4" data-i18n="bookConfirmedTag">Заявка готова</div>
+          <h4 class="font-serif text-3xl mb-3" data-i18n="bookConfirmedTitle">Ждём вас в G. Nails Studio</h4>
+          <p class="text-sm text-taupe mb-6" data-i18n="bookConfirmedSub">Детали вашей записи сформированы. В рабочей версии заявка сразу отправляется администратору в WhatsApp и Telegram.</p>
+          <div id="bookingReceipt" class="border border-stoneLine bg-stoneSoft/50 p-4 space-y-2 text-sm"></div>
+        </div>
+
+        <div class="space-y-3 pt-6">
+          <a id="waConfirmLink" href="https://wa.me/996555230571" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-espresso text-ivory text-xs uppercase tracking-[0.18em] py-4 hover:bg-taupe transition-colors" data-i18n="bookWaCta">
+            Отправить в WhatsApp студии
+          </a>
+          <button type="button" id="newBookingBtn" class="w-full border border-stoneLine text-xs uppercase tracking-[0.16em] py-3.5 hover:bg-stoneSoft transition-colors" data-i18n="bookResetCta">
+            Создать новую запись
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Assistant Demo Drawer -->
+  <div id="chatDrawer" class="drawer-backdrop fixed inset-0 z-40 bg-espresso/45 flex justify-end">
+    <div class="drawer-panel w-full max-w-md bg-ivory h-full border-l border-stoneLine flex flex-col">
+      <div class="px-6 py-4 border-b border-stoneLine flex items-center justify-between bg-ivory">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <h3 class="font-serif text-2xl" data-i18n="chatTitle">ИИ-Консультант</h3>
+          </div>
+          <p class="text-[11px] text-taupe" data-i18n="chatSub">Демо 24/7 · отвечает на RU и KG</p>
+        </div>
+        <button type="button" id="closeChatBtn" class="w-9 h-9 border border-stoneLine flex items-center justify-center text-lg hover:bg-stoneSoft transition-colors" aria-label="Close">×</button>
+      </div>
+
+      <div id="chatMessages" class="flex-1 overflow-y-auto p-5 space-y-3.5 bg-stoneSoft/25"></div>
+
+      <!-- Quick Prompts -->
+      <div id="chatQuickChips" class="px-4 py-2.5 border-t border-stoneLine bg-ivory flex flex-wrap gap-1.5"></div>
+
+      <form id="chatForm" class="p-4 border-t border-stoneLine bg-ivory flex gap-2">
+        <input id="chatInput" type="text" autocomplete="off" class="flex-1 border border-stoneLine bg-ivory px-3.5 py-2.5 text-sm focus:outline-none focus:border-espresso" />
+        <button type="submit" class="bg-espresso text-ivory text-xs uppercase tracking-[0.14em] px-4 py-2.5 hover:bg-taupe transition-colors shrink-0" data-i18n="chatSend">
+          Отправить
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STUDIO_DATA = {
+      phone: '+996 555 230 571',
+      waNumber: '996555230571',
+      tiers: [
+        {
+          id: 'art_top',
+          name: { ru: 'Art Top Nail мастер Гулайым', kg: 'Art Top Nail мастер Гулайым' },
+          short: { ru: 'Art Top Гулайым', kg: 'Art Top Гулайым' },
+          badge: { ru: 'Основатель / VIP', kg: 'Негиздөөчү / VIP' },
+          prices: { extension: 2500, restoration: 1700, gel: 1500, french: 300, design: 150 }
+        },
+        {
+          id: 'top',
+          name: { ru: 'Top Nail мастер', kg: 'Top Nail мастер' },
+          short: { ru: 'Top Nail', kg: 'Top Nail' },
+          badge: { ru: 'Выбор клиентов', kg: 'Эң көп тандалган' },
+          prices: { extension: 1700, restoration: 1300, gel: 1000, french: 300, design: 100 }
+        },
+        {
+          id: 'master',
+          name: { ru: 'Nail мастер', kg: 'Nail мастер' },
+          short: { ru: 'Nail мастер', kg: 'Nail мастер' },
+          badge: { ru: 'Баланс цены', kg: 'Оптималдуу баа' },
+          prices: { extension: 1400, restoration: 1000, gel: 800, french: 200, design: 50 }
+        },
+        {
+          id: 'junior',
+          name: { ru: 'Юниор Nail мастер', kg: 'Юниор Nail мастер' },
+          short: { ru: 'Юниор', kg: 'Юниор' },
+          badge: { ru: 'Доступно', kg: 'Жеткиликтүү' },
+          prices: { extension: 1000, restoration: 800, gel: 700, french: 200, design: 50 }
+        },
+        {
+          id: 'intern',
+          name: { ru: 'Стажёр Nail мастер', kg: 'Стажёр Nail мастер' },
+          short: { ru: 'Стажёр', kg: 'Стажёр' },
+          badge: { ru: 'От 500 сом', kg: '500 сомдон' },
+          prices: { extension: 800, restoration: 600, gel: 500, french: 200, design: 50 }
+        }
+      ],
+      branches: [
+        {
+          id: 'yunusalieva',
+          title: { ru: '7 микрорайон · Юнусалиева, 173', kg: '7-кичирайон · Юнусалиев көч., 173' },
+          detail: { ru: '1–2 этаж, Октябрьский район, Бишкек', kg: '1–2-кабат, Октябрь району, Бишкек' },
+          hours: { ru: 'Ежедневно 10:00–20:00', kg: 'Күн сайын 10:00–20:00' }
+        },
+        {
+          id: 'chuy',
+          title: { ru: 'Проспект Чуй, 368', kg: 'Чүй проспектиси, 368' },
+          detail: { ru: '1 этаж, Ленинский район · по записи', kg: '1-кабат, Ленин району · алдын ала жазылуу' },
+          hours: { ru: 'Ежедневно 10:00–20:00', kg: 'Күн сайын 10:00–20:00' }
+        },
+        {
+          id: 'mkr5',
+          title: { ru: '5 микрорайон', kg: '5-кичирайон' },
+          detail: { ru: 'Октябрьский район, Бишкек', kg: 'Октябрь району, Бишкек' },
+          hours: { ru: 'Ежедневно 10:00–20:00', kg: 'Күн сайын 10:00–20:00' }
+        }
+      ]
+    };
+
+    const I18N = {
+      ru: {
+        cityTag: 'Бишкек',
+        navPricing: 'Прайс',
+        navBranches: 'Филиалы',
+        navAi: 'ИИ-Консультант',
+        btnBookShort: 'Записаться',
+        heroKicker: 'Сеть студий маникюра в Бишкеке · @g.nails.studio',
+        heroTitle: 'Идеальный маникюр с онлайн-записью за 30 секунд',
+        heroSubtitle: 'Пять категорий мастеров от стажёра до Art Top мастера Гулайым, прозрачный прайс в сомах и удобные филиалы по Бишкеку. Ежедневно с 10:00 до 20:00.',
+        heroBookCta: 'Выбрать мастера и время',
+        heroAiCta: 'Спросить ИИ-ассистента',
+        statFollowers: 'Подписчиков',
+        statTiers: 'Уровней мастеров',
+        statHours: 'Ежедневно',
+        heroBadgeLabel: 'Популярная услуга',
+        heroBadgeService: 'Гель-лак + укрепление · от 500 сом',
+        heroBadgeLink: 'Прайс',
+        pricingKicker: 'Прозрачный прайс-лист',
+        pricingTitle: 'Выберите уровень мастера',
+        pricingDesc: 'Нажмите на категорию мастера и отметьте нужные процедуры, чтобы сразу увидеть точную стоимость и перейти к записи.',
+        selectedCategoryLabel: 'Выбранная категория',
+        baseServicesHeading: 'Основные процедуры (выберите одну)',
+        addonsHeading: 'Дополнительно (по желанию)',
+        svcExtension: 'Наращивание ногтей',
+        svcRestoration: 'Реставрация',
+        svcGel: 'Гель-лак + укрепление',
+        addonFrench: 'Френч',
+        addonDesign: 'Дизайн (от)',
+        noneSelected: 'Не выбрано',
+        calcHeading: 'Ваш расчёт',
+        calcMasterLabel: 'Мастер',
+        calcServiceLabel: 'Процедура',
+        calcAddonsLabel: 'Дополнительно',
+        calcTotalLabel: 'Итого',
+        calcBookCta: 'Записаться на эту услугу',
+        calcPayNote: 'Оплата в студии: наличные, перевод на карту или QR-оплата',
+        fullTableTitle: 'Сравнение всех 5 категорий',
+        colMaster: 'Мастер',
+        colExt: 'Наращивание',
+        colRest: 'Реставрация',
+        colGel: 'Гель-лак + укр.',
+        colFrench: 'Френч',
+        colDesign: 'Дизайн',
+        fromPrefix: 'от ',
+        currency: 'сом',
+        branchesKicker: 'Бишкек · Ежедневно 10:00–20:00',
+        branchesTitle: 'Филиалы G. Nails Studio',
+        branchBookBtn: 'Записаться сюда',
+        aiBannerKicker: 'Умный сервис 24/7',
+        aiBannerTitle: 'ИИ-консультант отвечает клиентам даже ночью',
+        aiBannerDesc: 'Откройте встроенного ассистента и протестируйте, как он мгновенно подсказывает цены по всем 5 категориям мастеров, адреса филиалов в Бишкеке и помогает оформить запись на русском и кыргызском языках.',
+        aiBannerCta: 'Протестировать ИИ-чат',
+        footerHours: 'Ежедневно 10:00–20:00',
+        floatingAiLabel: 'ИИ-Консультант',
+        bookKicker: 'Онлайн-запись',
+        bookTitle: 'Запись в G. Nails Studio',
+        fieldBranch: 'Филиал',
+        fieldTier: 'Категория мастера',
+        fieldService: 'Процедура',
+        fieldDate: 'Дата',
+        fieldTime: 'Время',
+        fieldName: 'Ваше имя',
+        fieldPhone: 'Телефон / WhatsApp',
+        bookEstLabel: 'Ориентировочно',
+        bookSubmit: 'Подтвердить запись',
+        bookErrFields: 'Пожалуйста, укажите имя, телефон и дату записи.',
+        bookConfirmedTag: 'Заявка готова',
+        bookConfirmedTitle: 'Ждём вас в G. Nails Studio',
+        bookConfirmedSub: 'Детали вашей записи сформированы. В рабочей версии заявка сразу отправляется администратору в WhatsApp и Telegram.',
+        bookWaCta: 'Отправить в WhatsApp студии',
+        bookResetCta: 'Создать новую запись',
+        chatTitle: 'ИИ-Консультант',
+        chatSub: 'Демо 24/7 · отвечает на RU и KG',
+        chatSend: 'Отправить',
+        chatPlaceholder: 'Спросите про цены, филиалы или запись...',
+        chatWelcome: 'Здравствуйте! Я ИИ-консультант G. Nails Studio в Бишкеке. Подскажу цены по всем 5 категориям мастеров, адреса филиалов или помогу записаться.',
+        quickChips: [
+          'Сколько стоит гель-лак?',
+          'Цены у Гулайым',
+          'Адреса филиалов',
+          'Как оплатить?'
+        ]
+      },
+      kg: {
+        cityTag: 'Бишкек',
+        navPricing: 'Баалар',
+        navBranches: 'Филиалдар',
+        navAi: 'ИИ-Кеңешчи',
+        btnBookShort: 'Жазылуу',
+        heroKicker: 'Бишкектеги маникюр студиялар тармагы · @g.nails.studio',
+        heroTitle: '30 секундда онлайн жазылуу менен идеалдуу маникюр',
+        heroSubtitle: 'Стажёрдон баштап Art Top мастер Гулайымга чейин 5 категория, сом менен так баалар жана Бишкектеги ыңгайлуу филиалдар. Күн сайын 10:00–20:00.',
+        heroBookCta: 'Мастер жана убакыт тандоо',
+        heroAiCta: 'ИИ-кеңешчиден суроо',
+        statFollowers: 'Катталуучу',
+        statTiers: 'Мастер деңгээли',
+        statHours: 'Күн сайын',
+        heroBadgeLabel: 'Популярдуу кызмат',
+        heroBadgeService: 'Гель-лак + бекемдөө · 500 сомдон',
+        heroBadgeLink: 'Баалар',
+        pricingKicker: 'Ачык прайс-лист',
+        pricingTitle: 'Мастердин деңгээлин тандаңыз',
+        pricingDesc: 'Мастердин категориясын жана керектүү кызматты белгилеп, так бааны дароо көрүңүз да жазылууга өтүңүз.',
+        selectedCategoryLabel: 'Тандалган категория',
+        baseServicesHeading: 'Негизги кызматтар (бирин тандаңыз)',
+        addonsHeading: 'Кошумча (каалоо боюнча)',
+        svcExtension: 'Тырмак өстүрүү (Наращивание)',
+        svcRestoration: 'Реставрация',
+        svcGel: 'Гель-лак + бекемдөө',
+        addonFrench: 'Френч',
+        addonDesign: 'Дизайн (баштап)',
+        noneSelected: 'Тандалган жок',
+        calcHeading: 'Сиздин эсеп',
+        calcMasterLabel: 'Мастер',
+        calcServiceLabel: 'Кызмат',
+        calcAddonsLabel: 'Кошумча',
+        calcTotalLabel: 'Жалпы',
+        calcBookCta: 'Ушул кызматка жазылуу',
+        calcPayNote: 'Төлөм студияда: накталай, картага которуу же QR аркылуу',
+        fullTableTitle: 'Бардык 5 категорияны салыштыруу',
+        colMaster: 'Мастер',
+        colExt: 'Өстүрүү',
+        colRest: 'Реставрация',
+        colGel: 'Гель-лак + бек.',
+        colFrench: 'Френч',
+        colDesign: 'Дизайн',
+        fromPrefix: '',
+        currency: 'сом',
+        branchesKicker: 'Бишкек · Күн сайын 10:00–20:00',
+        branchesTitle: 'G. Nails Studio филиалдары',
+        branchBookBtn: 'Бул филиалга жазылуу',
+        aiBannerKicker: 'Акылдуу сервис 24/7',
+        aiBannerTitle: 'ИИ-кеңешчи кардарларга түнкүсүн да жооп берет',
+        aiBannerDesc: 'Кыналган ассистентти ачып көрүңүз: ал бардык 5 категориянын бааларын, Бишкектеги филиалдардын дарегин орусча жана кыргызча дароо айтып берет.',
+        aiBannerCta: 'ИИ-чатты текшерүү',
+        footerHours: 'Күн сайын 10:00–20:00',
+        floatingAiLabel: 'ИИ-Кеңешчи',
+        bookKicker: 'Онлайн жазылуу',
+        bookTitle: 'G. Nails Studio жазылуу',
+        fieldBranch: 'Филиал',
+        fieldTier: 'Мастер категориясы',
+        fieldService: 'Кызмат',
+        fieldDate: 'Күнү',
+        fieldTime: 'Убакыт',
+        fieldName: 'Атыңыз',
+        fieldPhone: 'Телефон / WhatsApp',
+        bookEstLabel: 'Болжолдуу баа',
+        bookSubmit: 'Жазылууну ырастоо',
+        bookErrFields: 'Сураныч, атыңызды, телефонуңузду жана күндү толтуруңуз.',
+        bookConfirmedTag: 'Өтүнмө даяр',
+        bookConfirmedTitle: 'Сизди G. Nails Studio күтөт',
+        bookConfirmedSub: 'Жазылуу маалыматы даярдалды. Иштеп жаткан версияда бул дароо администратордун WhatsApp жана Telegram номерине кетет.',
+        bookWaCta: 'Студиянын WhatsApp номерине жөнөтүү',
+        bookResetCta: 'Жаңы жазылуу түзүү',
+        chatTitle: 'ИИ-Кеңешчи',
+        chatSub: 'Демо 24/7 · RU жана KG тилдеринде',
+        chatSend: 'Жөнөтүү',
+        chatPlaceholder: 'Баалар, филиалдар же жазылуу тууралуу сураңыз...',
+        chatWelcome: 'Саламатсызбы! Мен Бишкектеги G. Nails Studio ИИ-кеңешчисимин. Бардык 5 мастер категориясынын бааларын, филиал даректерин айтып берем же жазылууга жардам берем.',
+        quickChips: [
+          'Гель-лак канча турат?',
+          'Гулайымдын баалары',
+          'Филиалдар кайда?',
+          'Кантип төлөсө болот?'
+        ]
+      }
+    };
+
+    const state = {
+      lang: 'ru',
+      selectedTierId: 'top',
+      selectedBase: 'gel',
+      addons: { french: false, design: false },
+      selectedBranchId: 'yunusalieva',
+      chatHistory: []
+    };
+
+    function t(key) {
+      return I18N[state.lang][key] || key;
+    }
+
+    function formatSom(num, hasFrom) {
+      const formatted = num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      if (state.lang === 'kg') {
+        return hasFrom ? `${formatted} сомдон` : `${formatted} сом`;
+      }
+      return hasFrom ? `от ${formatted} сом` : `${formatted} сом`;
+    }
+
+    function getTier(id) {
+      return STUDIO_DATA.tiers.find((item) => item.id === id) || STUDIO_DATA.tiers[1];
+    }
+
+    function getBaseServiceLabel(key) {
+      if (key === 'extension') return t('svcExtension');
+      if (key === 'restoration') return t('svcRestoration');
+      return t('svcGel');
+    }
+
+    function computeTotal(tier, baseKey, addons) {
+      const base = tier.prices[baseKey] || 0;
+      const fr = addons.french ? tier.prices.french : 0;
+      const ds = addons.design ? tier.prices.design : 0;
+      return { total: base + fr + ds, hasFrom: Boolean(addons.design) };
+    }
+
+    function renderStaticText() {
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[state.lang][key] !== undefined) {
+          el.textContent = I18N[state.lang][key];
+        }
+      });
+      document.getElementById('chatInput').placeholder = t('chatPlaceholder');
+      const ruBtn = document.getElementById('langRuBtn');
+      const kgBtn = document.getElementById('langKgBtn');
+      if (state.lang === 'ru') {
+        ruBtn.className = 'px-2.5 py-1.5 font-medium transition-colors bg-espresso text-ivory';
+        kgBtn.className = 'px-2.5 py-1.5 font-medium transition-colors text-taupe hover:text-espresso';
+      } else {
+        kgBtn.className = 'px-2.5 py-1.5 font-medium transition-colors bg-espresso text-ivory';
+        ruBtn.className = 'px-2.5 py-1.5 font-medium transition-colors text-taupe hover:text-espresso';
+      }
+    }
+
+    function renderTierTabs() {
+      const container = document.getElementById('tierTabs');
+      container.innerHTML = STUDIO_DATA.tiers.map((tier) => {
+        const active = tier.id === state.selectedTierId;
+        return `
+          <button type="button" data-tier-id="${tier.id}" class="p-4 text-left border-b lg:border-b-0 border-r border-stoneLine last:border-r-0 transition-colors ${active ? 'bg-espresso text-ivory' : 'hover:bg-stoneSoft text-espresso'}">
+            <span class="block text-[10px] uppercase tracking-[0.16em] ${active ? 'text-stoneLine/75' : 'text-taupe'}">${tier.badge[state.lang]}</span>
+            <span class="block font-serif text-lg sm:text-xl mt-1 leading-tight">${tier.short[state.lang]}</span>
+            <span class="block text-xs mt-1.5 ${active ? 'text-stoneLine/90' : 'text-taupe'}">${formatSom(tier.prices.gel, false)}</span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-tier-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedTierId = btn.getAttribute('data-tier-id');
+          renderPricingArea();
+          syncBookingSelects();
+        });
+      });
+    }
+
+    function renderPricingArea() {
+      renderTierTabs();
+      const tier = getTier(state.selectedTierId);
+      document.getElementById('activeTierTitle').textContent = tier.name[state.lang];
+      document.getElementById('activeTierBadge').textContent = tier.badge[state.lang];
+
+      const baseKeys = ['gel', 'restoration', 'extension'];
+      const baseList = document.getElementById('baseServiceList');
+      baseList.innerHTML = baseKeys.map((key) => {
+        const selected = state.selectedBase === key;
+        return `
+          <button type="button" data-base-key="${key}" class="w-full flex items-center justify-between gap-4 px-4 py-3.5 border transition-colors text-left ${selected ? 'border-espresso bg-stoneSoft/80' : 'border-stoneLine hover:border-taupe bg-ivory'}">
+            <span class="flex items-center gap-3">
+              <span class="w-4 h-4 rounded-full border flex items-center justify-center ${selected ? 'border-espresso' : 'border-taupe/60'}">
+                ${selected ? '<span class="w-2 h-2 rounded-full bg-espresso"></span>' : ''}
+              </span>
+              <span class="text-sm font-medium">${getBaseServiceLabel(key)}</span>
+            </span>
+            <span class="font-serif text-xl shrink-0">${formatSom(tier.prices[key], false)}</span>
+          </button>
+        `;
+      }).join('');
+
+      baseList.querySelectorAll('[data-base-key]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedBase = btn.getAttribute('data-base-key');
+          renderPricingArea();
+          syncBookingSelects();
+        });
+      });
+
+      const addonList = document.getElementById('addonList');
+      const addonsMeta = [
+        { key: 'french', label: t('addonFrench'), price: formatSom(tier.prices.french, false) },
+        { key: 'design', label: t('addonDesign'), price: formatSom(tier.prices.design, true) }
+      ];
+      addonList.innerHTML = addonsMeta.map((ad) => {
+        const checked = state.addons[ad.key];
+        return `
+          <button type="button" data-addon-key="${ad.key}" class="flex items-center justify-between gap-3 px-4 py-3 border transition-colors text-left ${checked ? 'border-espresso bg-stoneSoft/80' : 'border-stoneLine hover:border-taupe'}">
+            <span class="flex items-center gap-2.5 text-sm">
+              <span class="w-4 h-4 border flex items-center justify-center text-[11px] ${checked ? 'bg-espresso border-espresso text-ivory' : 'border-taupe/60'}">${checked ? '✓' : ''}</span>
+              <span>${ad.label}</span>
+            </span>
+            <span class="text-xs font-medium text-taupe">+ ${ad.price}</span>
+          </button>
+        `;
+      }).join('');
+
+      addonList.querySelectorAll('[data-addon-key]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const k = btn.getAttribute('data-addon-key');
+          state.addons[k] = !state.addons[k];
+          renderPricingArea();
+          syncBookingSelects();
+        });
+      });
+
+      // Summary
+      const calc = computeTotal(tier, state.selectedBase, state.addons);
+      document.getElementById('summaryTier').textContent = tier.short[state.lang];
+      document.getElementById('summaryService').textContent = getBaseServiceLabel(state.selectedBase);
+      const activeAddons = [];
+      if (state.addons.french) activeAddons.push(t('addonFrench'));
+      if (state.addons.design) activeAddons.push(t('addonDesign'));
+      document.getElementById('summaryAddons').textContent = activeAddons.length ? activeAddons.join(', ') : t('noneSelected');
+      document.getElementById('summaryTotal').textContent = formatSom(calc.total, calc.hasFrom);
+
+      // Full comparison table
+      const tbody = document.getElementById('fullPriceTableBody');
+      tbody.innerHTML = STUDIO_DATA.tiers.map((row) => {
+        const isCurrent = row.id === state.selectedTierId;
+        return `
+          <tr class="${isCurrent ? 'bg-stoneSoft/70 font-medium' : 'hover:bg-stoneSoft/30'} transition-colors">
+            <td class="py-3.5 px-4">${row.name[state.lang]}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap">${formatSom(row.prices.extension, false)}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap">${formatSom(row.prices.restoration, false)}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap">${formatSom(row.prices.gel, false)}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap">${formatSom(row.prices.french, false)}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap">${formatSom(row.prices.design, true)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderBranches() {
+      const container = document.getElementById('branchCards');
+      container.innerHTML = STUDIO_DATA.branches.map((branch, idx) => `
+        <div class="border border-stoneLine bg-ivory p-6 flex flex-col justify-between gap-6">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.18em] text-taupe mb-2">0${idx + 1}</p>
+            <h3 class="font-serif text-2xl leading-snug mb-2">${branch.title[state.lang]}</h3>
+            <p class="text-sm text-taupe">${branch.detail[state.lang]}</p>
+            <p class="text-xs uppercase tracking-[0.12em] text-espresso mt-4">${branch.hours[state.lang]}</p>
+          </div>
+          <button type="button" data-branch-book="${branch.id}" class="w-full border border-espresso text-espresso text-xs uppercase tracking-[0.16em] py-3 hover:bg-espresso hover:text-ivory transition-colors">
+            ${t('branchBookBtn')}
+          </button>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-branch-book]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedBranchId = btn.getAttribute('data-branch-book');
+          openBookingDrawer();
+        });
+      });
+    }
+
+    function syncBookingSelects() {
+      const branchSel = document.getElementById('bookBranch');
+      branchSel.innerHTML = STUDIO_DATA.branches.map((b) =>
+        `<option value="${b.id}" ${b.id === state.selectedBranchId ? 'selected' : ''}>${b.title[state.lang]}</option>`
+      ).join('');
+
+      const tierSel = document.getElementById('bookTier');
+      tierSel.innerHTML = STUDIO_DATA.tiers.map((tr) =>
+        `<option value="${tr.id}" ${tr.id === state.selectedTierId ? 'selected' : ''}>${tr.name[state.lang]}</option>`
+      ).join('');
+
+      const svcSel = document.getElementById('bookService');
+      const tier = getTier(state.selectedTierId);
+      const opts = [
+        { k: 'gel', l: `${t('svcGel')} (${formatSom(tier.prices.gel, false)})` },
+        { k: 'restoration', l: `${t('svcRestoration')} (${formatSom(tier.prices.restoration, false)})` },
+        { k: 'extension', l: `${t('svcExtension')} (${formatSom(tier.prices.extension, false)})` }
+      ];
+      svcSel.innerHTML = opts.map((o) =>
+        `<option value="${o.k}" ${o.k === state.selectedBase ? 'selected' : ''}>${o.l}</option>`
+      ).join('');
+
+      const calc = computeTotal(tier, state.selectedBase, state.addons);
+      document.getElementById('bookEstPrice').textContent = formatSom(calc.total, calc.hasFrom);
+    }
+
+    function openBookingDrawer() {
+      syncBookingSelects();
+      const dateInput = document.getElementById('bookDate');
+      if (!dateInput.value) {
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        dateInput.value = tomorrow.toISOString().split('T')[0];
+      }
+      document.getElementById('bookingForm').classList.remove('hidden');
+      document.getElementById('bookingSuccess').classList.add('hidden');
+      document.getElementById('bookingError').classList.add('hidden');
+      document.getElementById('bookingDrawer').classList.add('open');
+    }
+
+    function closeBookingDrawer() {
+      document.getElementById('bookingDrawer').classList.remove('open');
+    }
+
+    // AI Consultant Demo Engine (grounded strictly in verified studio facts)
+    function generateAiReply(userMsg) {
+      const q = userMsg.toLowerCase();
+      const isKg = state.lang === 'kg';
+
+      if (q.includes('гулайым') || q.includes('арт') || q.includes('art') || q.includes('топ')) {
+        return isKg
+          ? 'Art Top Nail мастер Гулайымдын баалары: тырмак өстүрүү 2 500 сом, реставрация 1 700 сом, гель-лак + бекемдөө 1 500 сом, френч 300 сом, дизайн 150 сомдон. Top Nail мастерде гель-лак 1 000 сом, өстүрүү 1 700 сом.'
+          : 'У Art Top Nail мастера Гулайым: наращивание 2 500 сом, реставрация 1 700 сом, гель-лак + укрепление 1 500 сом, френч 300 сом, дизайн от 150 сом. У Top Nail мастера гель-лак 1 000 сом, наращивание 1 700 сом.';
+      }
+      if (q.includes('адрес') || q.includes('филиал') || q.includes('кайда') || q.includes('дарек') || q.includes('где')) {
+        return isKg
+          ? 'Бишкектеги филиалдарыбыз: 1) Юнусалиев көч., 173 (7-кичирайон), 2) Чүй проспектиси, 368 (алдын ала жазылуу), 3) 5-кичирайон. Күн сайын 10:00–20:00 иштейбиз. Тел: +996 555 230 571.'
+          : 'Наши филиалы в Бишкеке: 1) ул. Юнусалиева, 173 (7 м-н), 2) пр. Чуй, 368 (по записи), 3) 5 м-н. Работаем ежедневно с 10:00 до 20:00. Телефон: +996 555 230 571.';
+      }
+      if (q.includes('оплат') || q.includes('төлө') || q.includes('qr') || q.includes('mbank') || q.includes('карт')) {
+        return isKg
+          ? 'Төлөмдү студияда накталай, картага которуу (MBank / O!Bank) же QR-код аркылуу кабыл алабыз.'
+          : 'Оплатить можно в студии наличными, переводом на карту (MBank / O!Bank) или по QR-коду.';
+      }
+      if (q.includes('гель') || q.includes('цен') || q.includes('баа') || q.includes('скольк') || q.includes('канча') || q.includes('наращ')) {
+        return isKg
+          ? 'Гель-лак + бекемдөө: Стажёр 500 сом, Юниор 700 сом, Nail мастер 800 сом, Top Nail 1 000 сом, Art Top Гулайым 1 500 сом. Тырмак өстүрүү 800 сомдон 2 500 сомго чейин. Кайсы категорияга жазылгыңыз келет?'
+          : 'Гель-лак + укрепление: Стажёр 500 сом, Юниор 700 сом, Nail мастер 800 сом, Top Nail 1 000 сом, Art Top Гулайым 1 500 сом. Наращивание от 800 до 2 500 сом. Подсказать по свободному времени?';
+      }
+      if (q.includes('запис') || q.includes('жазыл') || q.includes('время') || q.includes('убакыт')) {
+        return isKg
+          ? 'Күн сайын 10:00дөн 20:00гө чейин кабыл алабыз. Сайттагы «Жазылуу» баскычын басып, филиал менен убакытты 30 секундда тандасаңыз болот.'
+          : 'Мы принимаем ежедневно с 10:00 до 20:00. Нажмите кнопку «Записаться» на сайте, чтобы выбрать филиал, мастера и удобное время за 30 секунд.';
+      }
+      return isKg
+        ? 'Рахмат! Баалар 500 сомдон (Стажёр) 2 500 сомго чейин (Art Top Гулайым). Филиалдарыбыз Юнусалиев 173, Чүй 368 жана 5-кичирайондо күн сайын 10:00–20:00 иштейт. Кайсы кызмат сизди кызыктырат?'
+        : 'Спасибо за вопрос! У нас 5 категорий мастеров (гель-лак от 500 до 1 500 сом, наращивание от 800 до 2 500 сом) и филиалы в Бишкеке на Юнусалиева 173, Чуй 368 и в 5 м-н. Какую процедуру хотите подобрать?';
+    }
+
+    function renderChat() {
+      const box = document.getElementById('chatMessages');
+      if (state.chatHistory.length === 0) {
+        state.chatHistory.push({ role: 'bot', text: t('chatWelcome') });
+      }
+      box.innerHTML = state.chatHistory.map((m) => {
+        const isUser = m.role === 'user';
+        return `
+          <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
+            <div class="max-w-[85%] px-4 py-3 text-sm leading-relaxed ${isUser ? 'bg-espresso text-ivory' : 'bg-ivory border border-stoneLine text-espresso'}">
+              ${m.text}
+            </div>
+          </div>
+        `;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+
+      const chips = document.getElementById('chatQuickChips');
+      chips.innerHTML = I18N[state.lang].quickChips.map((chip) => `
+        <button type="button" data-quick-chip="${chip}" class="text-[11px] px-2.5 py-1.5 border border-stoneLine bg-stoneSoft/60 hover:border-espresso transition-colors text-espresso">
+          ${chip}
+        </button>
+      `).join('');
+
+      chips.querySelectorAll('[data-quick-chip]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sendChatMessage(btn.getAttribute('data-quick-chip'));
+        });
+      });
+    }
+
+    function sendChatMessage(text) {
+      const clean = text.trim();
+      if (!clean) return;
+      state.chatHistory.push({ role: 'user', text: clean });
+      state.chatHistory.push({ role: 'bot', text: generateAiReply(clean) });
+      renderChat();
+    }
+
+    function openChatDrawer() {
+      renderChat();
+      document.getElementById('chatDrawer').classList.add('open');
+    }
+
+    function closeChatDrawer() {
+      document.getElementById('chatDrawer').classList.remove('open');
+    }
+
+    function setLanguage(lang) {
+      if (state.lang === lang) return;
+      state.lang = lang;
+      state.chatHistory = [{ role: 'bot', text: t('chatWelcome') }];
+      renderStaticText();
+      renderPricingArea();
+      renderBranches();
+      syncBookingSelects();
+      renderChat();
+    }
+
+    // Event bindings
+    document.getElementById('langRuBtn').addEventListener('click', () => setLanguage('ru'));
+    document.getElementById('langKgBtn').addEventListener('click', () => setLanguage('kg'));
+
+    document.getElementById('headerBookBtn').addEventListener('click', openBookingDrawer);
+    document.getElementById('heroBookBtn').addEventListener('click', openBookingDrawer);
+    document.getElementById('calcBookBtn').addEventListener('click', openBookingDrawer);
+    document.getElementById('closeBookingBtn').addEventListener('click', closeBookingDrawer);
+    document.getElementById('bookingDrawer').addEventListener('click', (e) => {
+      if (e.target.id === 'bookingDrawer') closeBookingDrawer();
+    });
+
+    document.getElementById('navAiBtn').addEventListener('click', openChatDrawer);
+    document.getElementById('heroAiBtn').addEventListener('click', openChatDrawer);
+    document.getElementById('bannerAiBtn').addEventListener('click', openChatDrawer);
+    document.getElementById('floatingAiBtn').addEventListener('click', openChatDrawer);
+    document.getElementById('closeChatBtn').addEventListener('click', closeChatDrawer);
+    document.getElementById('chatDrawer').addEventListener('click', (e) => {
+      if (e.target.id === 'chatDrawer') closeChatDrawer();
+    });
+
+    document.getElementById('bookTier').addEventListener('change', (e) => {
+      state.selectedTierId = e.target.value;
+      renderPricingArea();
+      syncBookingSelects();
+    });
+    document.getElementById('bookService').addEventListener('change', (e) => {
+      state.selectedBase = e.target.value;
+      renderPricingArea();
+      syncBookingSelects();
+    });
+    document.getElementById('bookBranch').addEventListener('change', (e) => {
+      state.selectedBranchId = e.target.value;
+    });
+
+    document.getElementById('bookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('bookName').value.trim();
+      const phone = document.getElementById('bookPhone').value.trim();
+      const date = document.getElementById('bookDate').value;
+      const time = document.getElementById('bookTime').value;
+      const errBox = document.getElementById('bookingError');
+
+      if (!name || !phone || !date) {
+        errBox.textContent = t('bookErrFields');
+        errBox.classList.remove('hidden');
+        return;
+      }
+      errBox.classList.add('hidden');
+
+      const branch = STUDIO_DATA.branches.find((b) => b.id === state.selectedBranchId) || STUDIO_DATA.branches[0];
+      const tier = getTier(state.selectedTierId);
+      const calc = computeTotal(tier, state.selectedBase, state.addons);
+      const priceStr = formatSom(calc.total, calc.hasFrom);
+
+      const receipt = document.getElementById('bookingReceipt');
+      receipt.innerHTML = `
+        <div class="flex justify-between gap-3"><span class="text-taupe">${t('fieldBranch')}</span><span class="text-right font-medium">${branch.title[state.lang]}</span></div>
+        <div class="flex justify-between gap-3"><span class="text-taupe">${t('fieldTier')}</span><span class="text-right font-medium">${tier.name[state.lang]}</span></div>
+        <div class="flex justify-between gap-3"><span class="text-taupe">${t('fieldService')}</span><span class="text-right font-medium">${getBaseServiceLabel(state.selectedBase)}</span></div>
+        <div class="flex justify-between gap-3"><span class="text-taupe">${t('fieldDate')}</span><span class="text-right font-medium">${date}, ${time}</span></div>
+        <div class="flex justify-between gap-3"><span class="text-taupe">${t('fieldName')}</span><span class="text-right font-medium">${name} (${phone})</span></div>
+        <div class="flex justify-between gap-3 pt-2 border-t border-stoneLine"><span class="text-taupe">${t('calcTotalLabel')}</span><span class="font-serif text-xl">${priceStr}</span></div>
+      `;
+
+      const waMsg = encodeURIComponent(
+        `Здравствуйте! Хочу записаться в G. Nails Studio.\nФилиал: ${branch.title.ru}\nМастер: ${tier.name.ru}\nУслуга: ${I18N.ru[state.selectedBase === 'extension' ? 'svcExtension' : state.selectedBase === 'restoration' ? 'svcRestoration' : 'svcGel']}\nДата и время: ${date} в ${time}\nИмя: ${name}\nТелефон: ${phone}`
+      );
+      document.getElementById('waConfirmLink').href = `https://wa.me/${STUDIO_DATA.waNumber}?text=${waMsg}`;
+
+      document.getElementById('bookingForm').classList.add('hidden');
+      document.getElementById('bookingSuccess').classList.remove('hidden');
+    });
+
+    document.getElementById('newBookingBtn').addEventListener('click', () => {
+      document.getElementById('bookingForm').classList.remove('hidden');
+      document.getElementById('bookingSuccess').classList.add('hidden');
+    });
+
+    document.getElementById('chatForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      sendChatMessage(input.value);
+      input.value = '';
+    });
+
+    // Initial render
+    renderStaticText();
+    renderPricingArea();
+    renderBranches();
+    syncBookingSelects();
+    renderChat();
+  </script>
+</body>
+</html>
