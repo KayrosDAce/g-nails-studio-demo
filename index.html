@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>G. Nails Studio | Бишкек</title>
+  <title>Bonnitto | Бишкек</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,12 +13,12 @@
       theme: {
         extend: {
           colors: {
-            ivory: '#F7F4EF',
-            stoneSoft: '#EFEAE2',
-            stoneLine: '#DDD5C9',
-            espresso: '#191614',
-            taupe: '#7A6C5D',
-            accent: '#A38A72'
+            paper: '#FAF8F5',
+            stoneBg: '#F0ECE6',
+            line: '#DDD6CC',
+            ink: '#121110',
+            muted: '#6E655B',
+            sand: '#C2B3A3'
           },
           fontFamily: {
             serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
@@ -31,17 +31,11 @@
   <style>
     html { scroll-behavior: smooth; }
     body {
-      background-color: #F7F4EF;
-      color: #191614;
+      background-color: #FAF8F5;
+      color: #121110;
       font-family: 'Inter', system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
-    }
-    .editorial-grid {
-      background-image:
-        linear-gradient(to right, rgba(25, 22, 20, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(25, 22, 20, 0.04) 1px, transparent 1px);
-      background-size: 48px 48px;
     }
     .drawer-backdrop {
       opacity: 0;
@@ -61,239 +55,165 @@
     }
   </style>
 </head>
-<body class="bg-ivory text-espresso selection:bg-espresso selection:text-ivory">
+<body class="bg-paper text-ink selection:bg-ink selection:text-paper">
 
-  <!-- Top Navigation -->
-  <header class="sticky top-0 z-30 bg-ivory/95 backdrop-blur-sm border-b border-stoneLine">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#top" class="flex items-baseline gap-2 group">
-        <span class="font-serif text-2xl sm:text-[26px] tracking-[0.06em] font-medium uppercase">G. Nails Studio</span>
-        <span class="hidden sm:inline text-[11px] uppercase tracking-[0.18em] text-taupe" data-i18n="cityTag">Бишкек</span>
+  <!-- Announcement Strip -->
+  <div class="bg-ink text-paper text-[10px] sm:text-[11px] uppercase tracking-[0.18em] py-2 px-4 text-center">
+    <span data-i18n="topBanner">Доставка по Бишкеку за ~2 часа (180–300 сом) · Регионы, Казахстан и Россия</span>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-paper/95 backdrop-blur-sm border-b border-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-baseline gap-2.5">
+        <span class="font-serif text-2xl sm:text-[28px] tracking-[0.12em] uppercase font-medium">Bonnitto</span>
+        <span class="hidden sm:inline text-[10px] uppercase tracking-[0.2em] text-muted">est. 2019 · Bishkek</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.16em] text-taupe">
-        <a href="#pricing" class="hover:text-espresso transition-colors" data-i18n="navPricing">Прайс</a>
-        <a href="#branches" class="hover:text-espresso transition-colors" data-i18n="navBranches">Филиалы</a>
-        <button type="button" id="navAiBtn" class="hover:text-espresso transition-colors uppercase tracking-[0.16em]" data-i18n="navAi">ИИ-Консультант</button>
+      <nav class="hidden md:flex items-center gap-8 text-[11px] uppercase tracking-[0.18em] text-muted">
+        <a href="#catalog" class="hover:text-ink transition-colors" data-i18n="navCatalog">Коллекция</a>
+        <a href="#branches" class="hover:text-ink transition-colors" data-i18n="navBranches">Бутики</a>
+        <button type="button" id="navAiBtn" class="hover:text-ink transition-colors uppercase tracking-[0.18em]" data-i18n="navAi">ИИ-Стилист</button>
       </nav>
 
       <div class="flex items-center gap-2 sm:gap-3">
-        <div class="flex border border-stoneLine bg-stoneSoft/60 text-[11px] tracking-[0.14em]" role="group" aria-label="Language">
-          <button type="button" id="langRuBtn" class="px-2.5 py-1.5 font-medium transition-colors bg-espresso text-ivory">RU</button>
-          <button type="button" id="langKgBtn" class="px-2.5 py-1.5 font-medium transition-colors text-taupe hover:text-espresso">KG</button>
+        <div class="flex border border-line text-[11px] tracking-[0.14em]" role="group" aria-label="Language">
+          <button type="button" id="langRuBtn" class="px-2.5 py-1.5 font-medium bg-ink text-paper transition-colors">RU</button>
+          <button type="button" id="langKgBtn" class="px-2.5 py-1.5 font-medium text-muted hover:text-ink transition-colors">KG</button>
         </div>
-        <button type="button" id="headerBookBtn" class="bg-espresso text-ivory text-[11px] uppercase tracking-[0.16em] px-4 py-2.5 hover:bg-taupe transition-colors" data-i18n="btnBookShort">
-          Записаться
+        <button type="button" id="openBagBtn" class="border border-ink px-3.5 py-2 text-[11px] uppercase tracking-[0.16em] hover:bg-ink hover:text-paper transition-colors flex items-center gap-2">
+          <span data-i18n="btnBag">Корзина</span>
+          <span id="bagCountBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 bg-ink text-paper text-[10px] leading-none">0</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
   <main id="top">
-    <section class="border-b border-stoneLine">
-      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12">
-        <!-- Left Copy -->
+    <!-- Hero -->
+    <section class="border-b border-line">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12">
         <div class="lg:col-span-7 px-4 sm:px-6 lg:pr-12 py-12 sm:py-16 lg:py-24 flex flex-col justify-between">
           <div>
-            <p class="text-[11px] uppercase tracking-[0.22em] text-taupe mb-5" data-i18n="heroKicker">
-              Сеть студий маникюра в Бишкеке · @g.nails.studio
+            <p class="text-[11px] uppercase tracking-[0.22em] text-muted mb-5" data-i18n="heroKicker">
+              Женский бренд собственного производства · Бишкек
             </p>
-            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[62px] leading-[1.04] font-normal tracking-[-0.01em] mb-6" data-i18n="heroTitle">
-              Идеальный маникюр с онлайн-записью за 30 секунд
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-[68px] leading-[1.02] font-normal tracking-[-0.01em] mb-6" data-i18n="heroTitle">
+              Вечерняя и базовая коллекция с живым наличием по филиалам
             </h1>
-            <p class="text-sm sm:text-base text-taupe leading-relaxed max-w-xl mb-8" data-i18n="heroSubtitle">
-              Пять категорий мастеров от стажёра до Art Top мастера Гулайым, прозрачный прайс в сомах и удобные филиалы по Бишкеку. Ежедневно с 10:00 до 20:00.
+            <p class="text-sm sm:text-base text-muted leading-relaxed max-w-xl mb-8" data-i18n="heroSubtitle">
+              Проверяйте размеры EU XS (34) – L (40) в нужном бутике Бишкека без ожидания ответа в WhatsApp и оформляйте доставку за пару кликов.
             </p>
-            <div class="flex flex-wrap items-center gap-3">
-              <button type="button" id="heroBookBtn" class="bg-espresso text-ivory text-xs uppercase tracking-[0.18em] px-7 py-4 hover:bg-taupe transition-colors" data-i18n="heroBookCta">
-                Выбрать мастера и время
-              </button>
-              <button type="button" id="heroAiBtn" class="border border-espresso text-espresso text-xs uppercase tracking-[0.18em] px-6 py-4 hover:bg-espresso hover:text-ivory transition-colors" data-i18n="heroAiCta">
-                Спросить ИИ-ассистента
+            <div class="flex flex-wrap gap-3">
+              <a href="#catalog" class="bg-ink text-paper text-xs uppercase tracking-[0.18em] px-7 py-4 hover:bg-muted transition-colors" data-i18n="heroShopCta">
+                Смотреть коллекцию
+              </a>
+              <button type="button" id="heroAiBtn" class="border border-ink text-ink text-xs uppercase tracking-[0.18em] px-6 py-4 hover:bg-ink hover:text-paper transition-colors" data-i18n="heroAiCta">
+                Спросить ИИ-стилиста
               </button>
             </div>
           </div>
 
-          <div class="grid grid-cols-3 gap-4 pt-10 mt-10 border-t border-stoneLine">
+          <div class="grid grid-cols-3 gap-4 pt-10 mt-10 border-t border-line">
             <div>
-              <p class="font-serif text-2xl sm:text-3xl font-medium">188K</p>
-              <p class="text-[11px] uppercase tracking-[0.14em] text-taupe mt-1" data-i18n="statFollowers">Подписчиков</p>
+              <p class="font-serif text-2xl sm:text-3xl font-medium">147K+</p>
+              <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-muted mt-1" data-i18n="statFollowers">В Instagram</p>
             </div>
             <div>
-              <p class="font-serif text-2xl sm:text-3xl font-medium">5</p>
-              <p class="text-[11px] uppercase tracking-[0.14em] text-taupe mt-1" data-i18n="statTiers">Уровней мастеров</p>
+              <p class="font-serif text-2xl sm:text-3xl font-medium">4</p>
+              <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-muted mt-1" data-i18n="statBranches">Бутика в Бишкеке</p>
             </div>
             <div>
-              <p class="font-serif text-2xl sm:text-3xl font-medium">10–20</p>
-              <p class="text-[11px] uppercase tracking-[0.14em] text-taupe mt-1" data-i18n="statHours">Ежедневно</p>
+              <p class="font-serif text-2xl sm:text-3xl font-medium">2019</p>
+              <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-muted mt-1" data-i18n="statSince">Собств. пошив</p>
             </div>
           </div>
         </div>
 
-        <!-- Right Editorial Visual Panel (Bespoke Architectural SVG) -->
-        <div class="lg:col-span-5 bg-stoneSoft border-t lg:border-t-0 lg:border-l border-stoneLine editorial-grid p-8 sm:p-12 flex flex-col justify-between min-h-[340px] lg:min-h-[540px]">
-          <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-taupe">
-            <span>BISHKEK · EST. STUDIO</span>
-            <span>QR / MBANK / O!BANK</span>
+        <!-- Editorial Garment Panel -->
+        <div class="lg:col-span-5 bg-stoneBg border-t lg:border-t-0 lg:border-l border-line p-8 sm:p-12 flex flex-col justify-between min-h-[340px]">
+          <div class="flex justify-between text-[10px] uppercase tracking-[0.2em] text-muted">
+            <span>COLLECTION 2026</span>
+            <span>EU XS (34) – L (40)</span>
           </div>
 
           <div class="my-8 flex items-center justify-center">
-            <svg viewBox="0 0 320 340" class="w-full max-w-[270px] h-auto" aria-hidden="true">
-              <!-- Outer Arch -->
-              <path d="M40 310 V140 A120 120 0 0 1 280 140 V310 Z" fill="#F7F4EF" stroke="#191614" stroke-width="1" />
-              <!-- Inner Arch -->
-              <path d="M68 310 V148 A92 92 0 0 1 252 148 V310" fill="none" stroke="#C8B6A6" stroke-width="1" />
-              <!-- Minimalist Nail & Botanical Silhouette -->
-              <rect x="134" y="92" width="52" height="110" rx="26" fill="#EFEAE2" stroke="#191614" stroke-width="1.2" />
-              <path d="M136 120 C148 110, 172 110, 184 120" fill="none" stroke="#191614" stroke-width="1.2" />
-              <circle cx="160" cy="152" r="2.5" fill="#A38A72" />
-              <line x1="160" y1="202" x2="160" y2="270" stroke="#191614" stroke-width="0.9" />
-              <path d="M160 236 C178 228, 192 214, 198 198" fill="none" stroke="#8C7A6B" stroke-width="0.9" />
-              <path d="M160 248 C142 240, 128 228, 122 214" fill="none" stroke="#8C7A6B" stroke-width="0.9" />
-              <!-- Monogram -->
-              <text x="160" y="294" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="14" letter-spacing="4" fill="#191614">G. NAILS</text>
+            <svg viewBox="0 0 320 380" class="w-full max-w-[260px] h-auto" aria-hidden="true">
+              <rect x="24" y="20" width="272" height="340" fill="#FAF8F5" stroke="#121110" stroke-width="0.9" />
+              <!-- Minimalist Editorial Evening Dress Line Art -->
+              <path d="M132 76 L118 118 C114 134, 128 150, 134 156 L114 316 C140 322, 180 322, 206 316 L186 156 C192 150, 206 134, 202 118 L188 76" fill="#F0ECE6" stroke="#121110" stroke-width="1.2" />
+              <path d="M132 76 C144 96, 176 96, 188 76" fill="none" stroke="#121110" stroke-width="1.2" />
+              <line x1="134" y1="156" x2="186" y2="156" stroke="#121110" stroke-width="1" />
+              <line x1="160" y1="156" x2="160" y2="318" stroke="#A39586" stroke-width="0.7" stroke-dasharray="3 4" />
+              <line x1="126" y1="54" x2="126" y2="76" stroke="#121110" stroke-width="0.9" />
+              <line x1="194" y1="54" x2="194" y2="76" stroke="#121110" stroke-width="0.9" />
+              <text x="160" y="346" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="12" letter-spacing="4" fill="#121110">BONNITTO</text>
             </svg>
           </div>
 
-          <div class="border-t border-stoneLine pt-4 pb-8 pr-32">
-            <p class="text-[11px] uppercase tracking-[0.16em] text-taupe" data-i18n="heroBadgeLabel">Популярная услуга</p>
-            <p class="font-serif text-xl mt-0.5 leading-snug" data-i18n="heroBadgeService">Гель-лак + укрепление · от 500 сом</p>
+          <div class="border-t border-line pt-4 pb-6 pr-28">
+            <p class="text-[10px] uppercase tracking-[0.18em] text-muted" data-i18n="heroNoteLabel">Оплата и доставка</p>
+            <p class="text-sm text-ink mt-1" data-i18n="heroNoteVal">MBank · Optima · Kaspi · Наличные</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Pricing & Calculator Section -->
-    <section id="pricing" class="py-16 sm:py-24 border-b border-stoneLine">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+    <!-- Catalog & Live Branch Stock Filter -->
+    <section id="catalog" class="py-16 sm:py-24 border-b border-line">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
-            <p class="text-[11px] uppercase tracking-[0.22em] text-taupe mb-3" data-i18n="pricingKicker">Прозрачный прайс-лист</p>
-            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal" data-i18n="pricingTitle">Выберите уровень мастера</h2>
-          </div>
-          <p class="text-sm text-taupe max-w-md" data-i18n="pricingDesc">
-            Нажмите на категорию мастера и отметьте нужные процедуры, чтобы сразу увидеть точную стоимость и перейти к записи.
-          </p>
-        </div>
-
-        <!-- Master Tier Selector Tabs -->
-        <div id="tierTabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 border border-stoneLine bg-stoneSoft/40 mb-8"></div>
-
-        <!-- Two-Column Pricing Details + Estimator -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <!-- Left: Active Tier Price Matrix -->
-          <div class="lg:col-span-7 border border-stoneLine bg-ivory p-6 sm:p-8">
-            <div class="flex flex-wrap items-baseline justify-between gap-2 pb-5 mb-6 border-b border-stoneLine">
-              <div>
-                <p class="text-[11px] uppercase tracking-[0.18em] text-taupe" data-i18n="selectedCategoryLabel">Выбранная категория</p>
-                <h3 id="activeTierTitle" class="font-serif text-2xl sm:text-3xl mt-1"></h3>
-              </div>
-              <span id="activeTierBadge" class="text-[11px] uppercase tracking-[0.16em] px-3 py-1 bg-stoneSoft text-taupe border border-stoneLine"></span>
-            </div>
-
-            <div class="space-y-3">
-              <p class="text-[11px] uppercase tracking-[0.18em] text-taupe mb-2" data-i18n="baseServicesHeading">Основные процедуры (выберите одну)</p>
-              <div id="baseServiceList" class="space-y-2.5"></div>
-            </div>
-
-            <div class="mt-7 pt-6 border-t border-stoneLine">
-              <p class="text-[11px] uppercase tracking-[0.18em] text-taupe mb-3" data-i18n="addonsHeading">Дополнительно (по желанию)</p>
-              <div id="addonList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-            </div>
+            <p class="text-[11px] uppercase tracking-[0.22em] text-muted mb-2" data-i18n="catKicker">Демо-каталог с ценовыми ориентирами Бишкека</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-normal" data-i18n="catTitle">Коллекция и наличие</h2>
           </div>
 
-          <!-- Right: Live Summary Card -->
-          <div class="lg:col-span-5 border border-espresso bg-espresso text-ivory p-6 sm:p-8 flex flex-col justify-between">
-            <div>
-              <p class="text-[11px] uppercase tracking-[0.2em] text-stoneLine/75 mb-4" data-i18n="calcHeading">Ваш расчёт</p>
-              <div class="space-y-3 text-sm border-b border-ivory/15 pb-6">
-                <div class="flex justify-between gap-4">
-                  <span class="text-stoneLine/75" data-i18n="calcMasterLabel">Мастер</span>
-                  <span id="summaryTier" class="text-right font-medium"></span>
-                </div>
-                <div class="flex justify-between gap-4">
-                  <span class="text-stoneLine/75" data-i18n="calcServiceLabel">Процедура</span>
-                  <span id="summaryService" class="text-right font-medium"></span>
-                </div>
-                <div class="flex justify-between gap-4">
-                  <span class="text-stoneLine/75" data-i18n="calcAddonsLabel">Дополнительно</span>
-                  <span id="summaryAddons" class="text-right font-medium"></span>
-                </div>
-              </div>
-
-              <div class="py-6 flex items-baseline justify-between gap-4">
-                <span class="text-xs uppercase tracking-[0.18em] text-stoneLine/75" data-i18n="calcTotalLabel">Итого</span>
-                <span id="summaryTotal" class="font-serif text-4xl font-normal"></span>
-              </div>
-            </div>
-
-            <div class="space-y-3">
-              <button type="button" id="calcBookBtn" class="w-full bg-ivory text-espresso text-xs uppercase tracking-[0.18em] py-4 hover:bg-stoneSoft transition-colors font-medium" data-i18n="calcBookCta">
-                Записаться на эту услугу
-              </button>
-              <p class="text-[11px] text-stoneLine/70 text-center" data-i18n="calcPayNote">
-                Оплата в студии: наличные, перевод на карту или QR-оплата
-              </p>
-            </div>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <!-- Category Tabs -->
+            <div id="catFilterBar" class="flex flex-wrap border border-line bg-stoneBg/50 text-[11px] uppercase tracking-[0.14em]"></div>
+            <!-- Branch Stock Filter -->
+            <select id="branchStockFilter" class="border border-line bg-paper px-3.5 py-2.5 text-xs focus:outline-none focus:border-ink">
+            </select>
           </div>
         </div>
 
-        <!-- Full Comparison Table for All 5 Tiers -->
-        <div class="mt-12">
-          <h3 class="font-serif text-2xl sm:text-3xl mb-4" data-i18n="fullTableTitle">Сравнение всех 5 категорий</h3>
-          <div class="overflow-x-auto border border-stoneLine">
-            <table class="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr class="bg-stoneSoft border-b border-stoneLine text-[11px] uppercase tracking-[0.14em] text-taupe">
-                  <th class="py-3.5 px-4 font-medium" data-i18n="colMaster">Мастер</th>
-                  <th class="py-3.5 px-4 font-medium" data-i18n="colExt">Наращивание</th>
-                  <th class="py-3.5 px-4 font-medium" data-i18n="colRest">Реставрация</th>
-                  <th class="py-3.5 px-4 font-medium" data-i18n="colGel">Гель-лак + укр.</th>
-                  <th class="py-3.5 px-4 font-medium" data-i18n="colFrench">Френч</th>
-                  <th class="py-3.5 px-4 font-medium" data-i18n="colDesign">Дизайн</th>
-                </tr>
-              </thead>
-              <tbody id="fullPriceTableBody" class="divide-y divide-stoneLine bg-ivory"></tbody>
-            </table>
-          </div>
-        </div>
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10"></div>
       </div>
     </section>
 
     <!-- Branches Section -->
-    <section id="branches" class="py-16 sm:py-24 border-b border-stoneLine bg-stoneSoft/35">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <section id="branches" class="py-16 sm:py-24 border-b border-line bg-stoneBg/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <p class="text-[11px] uppercase tracking-[0.22em] text-taupe mb-3" data-i18n="branchesKicker">Бишкек · Ежедневно 10:00–20:00</p>
-            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal" data-i18n="branchesTitle">Филиалы G. Nails Studio</h2>
+            <p class="text-[11px] uppercase tracking-[0.22em] text-muted mb-2" data-i18n="branchesKicker">Бишкек · Самовывоз и примерка</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-normal" data-i18n="branchesTitle">Наши бутики</h2>
           </div>
-          <a href="tel:+996555230571" class="text-sm font-medium tracking-[0.06em] border-b border-espresso pb-1 self-start md:self-auto hover:text-taupe transition-colors">
-            +996 555 230 571
+          <a href="tel:+996500502522" class="text-sm font-medium border-b border-ink pb-1 self-start md:self-auto hover:text-muted transition-colors">
+            WhatsApp: +996 500 50 25 22
           </a>
         </div>
 
-        <div id="branchCards" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        <div id="branchGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
       </div>
     </section>
 
-    <!-- AI Assistant Feature Pitch Banner -->
-    <section class="py-16 sm:py-20 bg-ivory">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="border border-stoneLine bg-stoneSoft/50 p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    <!-- AI Assistant Value Banner -->
+    <section class="py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="border border-ink bg-ink text-paper p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-8">
-            <p class="text-[11px] uppercase tracking-[0.2em] text-taupe mb-3" data-i18n="aiBannerKicker">Умный сервис 24/7</p>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-paper/65 mb-3" data-i18n="aiBannerKicker">Без ожидания ответа в WhatsApp</p>
             <h2 class="font-serif text-3xl sm:text-4xl font-normal mb-3" data-i18n="aiBannerTitle">
-              ИИ-консультант отвечает клиентам даже ночью
+              ИИ-стилист отвечает 24/7 по размерам и наличию в каждом филиале
             </h2>
-            <p class="text-sm text-taupe leading-relaxed max-w-2xl" data-i18n="aiBannerDesc">
-              Откройте встроенного ассистента и протестируйте, как он мгновенно подсказывает цены по всем 5 категориям мастеров, адреса филиалов в Бишкеке и помогает оформить запись на русском и кыргызском языках.
+            <p class="text-sm text-paper/75 leading-relaxed max-w-2xl" data-i18n="aiBannerDesc">
+              Клиент сразу узнаёт, есть ли нужный размер EU XS–L на Эркиндик 35 или в Asia Mall, получает расчёт доставки (180–300 сом по Бишкеку) и оформляет заказ без долгой переписки.
             </p>
           </div>
           <div class="lg:col-span-4 flex lg:justify-end">
-            <button type="button" id="bannerAiBtn" class="bg-espresso text-ivory text-xs uppercase tracking-[0.18em] px-7 py-4 hover:bg-taupe transition-colors w-full sm:w-auto" data-i18n="aiBannerCta">
-              Протестировать ИИ-чат
+            <button type="button" id="bannerAiBtn" class="bg-paper text-ink text-xs uppercase tracking-[0.18em] px-7 py-4 hover:bg-stoneBg transition-colors w-full sm:w-auto" data-i18n="aiBannerCta">
+              Открыть ИИ-чат
             </button>
           </div>
         </div>
@@ -301,793 +221,647 @@
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-stoneLine py-10 bg-ivory text-xs text-taupe">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+  <footer class="border-t border-line py-10 text-xs text-muted">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between gap-4">
       <div>
-        <span class="font-serif text-lg text-espresso tracking-[0.06em] uppercase">G. Nails Studio</span>
-        <span class="ml-2">· Бишкек · @g.nails.studio</span>
+        <span class="font-serif text-lg text-ink uppercase tracking-[0.1em]">Bonnitto</span>
+        <span class="ml-2">· @bonnitto · Бишкек</span>
       </div>
       <div class="flex flex-wrap gap-6">
-        <span data-i18n="footerHours">Ежедневно 10:00–20:00</span>
-        <a href="tel:+996555230571" class="text-espresso hover:underline">+996 555 230 571</a>
+        <span data-i18n="footerPay">MBank / Optima / Kaspi</span>
+        <a href="tel:+996500502522" class="text-ink hover:underline">+996 500 50 25 22</a>
       </div>
     </div>
   </footer>
 
-  <!-- Floating AI Assistant Button -->
-  <button type="button" id="floatingAiBtn" class="fixed bottom-5 right-5 z-30 bg-espresso text-ivory border border-ivory/20 shadow-lg px-5 py-3.5 text-xs uppercase tracking-[0.16em] flex items-center gap-2.5 hover:bg-taupe transition-colors">
+  <!-- Floating AI Button -->
+  <button type="button" id="floatingAiBtn" class="fixed bottom-5 right-5 z-30 bg-ink text-paper shadow-lg border border-paper/20 px-5 py-3.5 text-[11px] uppercase tracking-[0.16em] flex items-center gap-2.5 hover:bg-muted transition-colors">
     <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-    <span data-i18n="floatingAiLabel">ИИ-Консультант</span>
+    <span data-i18n="floatingAi">ИИ-Стилист</span>
   </button>
 
-  <!-- Booking Drawer -->
-  <div id="bookingDrawer" class="drawer-backdrop fixed inset-0 z-40 bg-espresso/45 flex justify-end">
-    <div class="drawer-panel w-full max-w-md bg-ivory h-full overflow-y-auto border-l border-stoneLine flex flex-col">
-      <div class="px-6 py-5 border-b border-stoneLine flex items-center justify-between sticky top-0 bg-ivory z-10">
-        <div>
-          <p class="text-[10px] uppercase tracking-[0.2em] text-taupe" data-i18n="bookKicker">Онлайн-запись</p>
-          <h3 class="font-serif text-2xl" data-i18n="bookTitle">Запись в G. Nails Studio</h3>
-        </div>
-        <button type="button" id="closeBookingBtn" class="w-9 h-9 border border-stoneLine flex items-center justify-center text-lg hover:bg-stoneSoft transition-colors" aria-label="Close">×</button>
+  <!-- Product Detail Drawer -->
+  <div id="productDrawer" class="drawer-backdrop fixed inset-0 z-40 bg-ink/45 flex justify-end">
+    <div class="drawer-panel w-full max-w-md bg-paper h-full overflow-y-auto border-l border-line flex flex-col">
+      <div class="px-6 py-4 border-b border-line flex items-center justify-between sticky top-0 bg-paper z-10">
+        <span class="text-[11px] uppercase tracking-[0.18em] text-muted" data-i18n="pdKicker">Карточка модели</span>
+        <button type="button" id="closeProductBtn" class="w-9 h-9 border border-line flex items-center justify-center text-lg hover:bg-stoneBg" aria-label="Close">×</button>
       </div>
-
-      <form id="bookingForm" class="p-6 space-y-5 flex-1">
-        <div>
-          <label for="bookBranch" class="block text-[11px] uppercase tracking-[0.16em] text-taupe mb-2" data-i18n="fieldBranch">Филиал</label>
-          <select id="bookBranch" class="w-full border border-stoneLine bg-ivory px-3.5 py-3 text-sm focus:outline-none focus:border-espresso"></select>
-        </div>
-
-        <div>
-          <label for="bookTier" class="block text-[11px] uppercase tracking-[0.16em] text-taupe mb-2" data-i18n="fieldTier">Категория мастера</label>
-          <select id="bookTier" class="w-full border border-stoneLine bg-ivory px-3.5 py-3 text-sm focus:outline-none focus:border-espresso"></select>
-        </div>
-
-        <div>
-          <label for="bookService" class="block text-[11px] uppercase tracking-[0.16em] text-taupe mb-2" data-i18n="fieldService">Процедура</label>
-          <select id="bookService" class="w-full border border-stoneLine bg-ivory px-3.5 py-3 text-sm focus:outline-none focus:border-espresso"></select>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="bookDate" class="block text-[11px] uppercase tracking-[0.16em] text-taupe mb-2" data-i18n="fieldDate">Дата</label>
-            <input id="bookDate" type="date" class="w-full border border-stoneLine bg-ivory px-3 py-2.5 text-sm focus:outline-none focus:border-espresso" />
-          </div>
-          <div>
-            <label for="bookTime" class="block text-[11px] uppercase tracking-[0.16em] text-taupe mb-2" data-i18n="fieldTime">Время</label>
-            <select id="bookTime" class="w-full border border-stoneLine bg-ivory px-3 py-2.5 text-sm focus:outline-none focus:border-espresso">
-              <option value="10:00">10:00</option>
-              <option value="11:30">11:30</option>
-              <option value="13:00">13:00</option>
-              <option value="14:30">14:30</option>
-              <option value="16:00">16:00</option>
-              <option value="17:30">17:30</option>
-              <option value="19:00">19:00</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label for="bookName" class="block text-[11px] uppercase tracking-[0.16em] text-taupe mb-2" data-i18n="fieldName">Ваше имя</label>
-          <input id="bookName" type="text" placeholder="Айдана" class="w-full border border-stoneLine bg-ivory px-3.5 py-3 text-sm focus:outline-none focus:border-espresso" />
-        </div>
-
-        <div>
-          <label for="bookPhone" class="block text-[11px] uppercase tracking-[0.16em] text-taupe mb-2" data-i18n="fieldPhone">Телефон / WhatsApp</label>
-          <input id="bookPhone" type="tel" placeholder="+996 555 000 000" class="w-full border border-stoneLine bg-ivory px-3.5 py-3 text-sm focus:outline-none focus:border-espresso" />
-        </div>
-
-        <div id="bookingError" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 px-3.5 py-2.5"></div>
-
-        <div class="bg-stoneSoft/70 border border-stoneLine p-4 flex items-baseline justify-between">
-          <span class="text-xs uppercase tracking-[0.14em] text-taupe" data-i18n="bookEstLabel">Ориентировочно</span>
-          <span id="bookEstPrice" class="font-serif text-2xl"></span>
-        </div>
-
-        <button type="submit" class="w-full bg-espresso text-ivory text-xs uppercase tracking-[0.18em] py-4 hover:bg-taupe transition-colors" data-i18n="bookSubmit">
-          Подтвердить запись
-        </button>
-      </form>
-
-      <!-- Booking Confirmation State -->
-      <div id="bookingSuccess" class="hidden p-6 flex-1 flex flex-col justify-between">
-        <div>
-          <div class="inline-block text-[11px] uppercase tracking-[0.18em] px-3 py-1 bg-emerald-900 text-ivory mb-4" data-i18n="bookConfirmedTag">Заявка готова</div>
-          <h4 class="font-serif text-3xl mb-3" data-i18n="bookConfirmedTitle">Ждём вас в G. Nails Studio</h4>
-          <p class="text-sm text-taupe mb-6" data-i18n="bookConfirmedSub">Детали вашей записи сформированы. В рабочей версии заявка сразу отправляется администратору в WhatsApp и Telegram.</p>
-          <div id="bookingReceipt" class="border border-stoneLine bg-stoneSoft/50 p-4 space-y-2 text-sm"></div>
-        </div>
-
-        <div class="space-y-3 pt-6">
-          <a id="waConfirmLink" href="https://wa.me/996555230571" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-espresso text-ivory text-xs uppercase tracking-[0.18em] py-4 hover:bg-taupe transition-colors" data-i18n="bookWaCta">
-            Отправить в WhatsApp студии
-          </a>
-          <button type="button" id="newBookingBtn" class="w-full border border-stoneLine text-xs uppercase tracking-[0.16em] py-3.5 hover:bg-stoneSoft transition-colors" data-i18n="bookResetCta">
-            Создать новую запись
-          </button>
-        </div>
-      </div>
+      <div id="productDrawerBody" class="p-6 flex-1 flex flex-col justify-between gap-6"></div>
     </div>
   </div>
 
-  <!-- AI Assistant Demo Drawer -->
-  <div id="chatDrawer" class="drawer-backdrop fixed inset-0 z-40 bg-espresso/45 flex justify-end">
-    <div class="drawer-panel w-full max-w-md bg-ivory h-full border-l border-stoneLine flex flex-col">
-      <div class="px-6 py-4 border-b border-stoneLine flex items-center justify-between bg-ivory">
+  <!-- Shopping Bag Drawer -->
+  <div id="bagDrawer" class="drawer-backdrop fixed inset-0 z-40 bg-ink/45 flex justify-end">
+    <div class="drawer-panel w-full max-w-md bg-paper h-full overflow-y-auto border-l border-line flex flex-col">
+      <div class="px-6 py-4 border-b border-line flex items-center justify-between sticky top-0 bg-paper z-10">
+        <h3 class="font-serif text-2xl" data-i18n="bagTitle">Корзина</h3>
+        <button type="button" id="closeBagBtn" class="w-9 h-9 border border-line flex items-center justify-center text-lg hover:bg-stoneBg" aria-label="Close">×</button>
+      </div>
+
+      <div id="bagContent" class="p-6 flex-1 flex flex-col gap-5"></div>
+    </div>
+  </div>
+
+  <!-- AI Assistant Drawer -->
+  <div id="chatDrawer" class="drawer-backdrop fixed inset-0 z-40 bg-ink/45 flex justify-end">
+    <div class="drawer-panel w-full max-w-md bg-paper h-full border-l border-line flex flex-col">
+      <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-paper">
         <div>
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <h3 class="font-serif text-2xl" data-i18n="chatTitle">ИИ-Консультант</h3>
+            <h3 class="font-serif text-2xl" data-i18n="chatTitle">ИИ-Стилист Bonnitto</h3>
           </div>
-          <p class="text-[11px] text-taupe" data-i18n="chatSub">Демо 24/7 · отвечает на RU и KG</p>
+          <p class="text-[11px] text-muted" data-i18n="chatSub">Демо 24/7 · ответы на RU и KG</p>
         </div>
-        <button type="button" id="closeChatBtn" class="w-9 h-9 border border-stoneLine flex items-center justify-center text-lg hover:bg-stoneSoft transition-colors" aria-label="Close">×</button>
+        <button type="button" id="closeChatBtn" class="w-9 h-9 border border-line flex items-center justify-center text-lg hover:bg-stoneBg" aria-label="Close">×</button>
       </div>
 
-      <div id="chatMessages" class="flex-1 overflow-y-auto p-5 space-y-3.5 bg-stoneSoft/25"></div>
-
-      <!-- Quick Prompts -->
-      <div id="chatQuickChips" class="px-4 py-2.5 border-t border-stoneLine bg-ivory flex flex-wrap gap-1.5"></div>
-
-      <form id="chatForm" class="p-4 border-t border-stoneLine bg-ivory flex gap-2">
-        <input id="chatInput" type="text" autocomplete="off" class="flex-1 border border-stoneLine bg-ivory px-3.5 py-2.5 text-sm focus:outline-none focus:border-espresso" />
-        <button type="submit" class="bg-espresso text-ivory text-xs uppercase tracking-[0.14em] px-4 py-2.5 hover:bg-taupe transition-colors shrink-0" data-i18n="chatSend">
-          Отправить
-        </button>
+      <div id="chatMessages" class="flex-1 overflow-y-auto p-5 space-y-3 bg-stoneBg/35"></div>
+      <div id="chatQuickChips" class="px-4 py-2.5 border-t border-line bg-paper flex flex-wrap gap-1.5"></div>
+      <form id="chatForm" class="p-4 border-t border-line bg-paper flex gap-2">
+        <input id="chatInput" type="text" autocomplete="off" class="flex-1 border border-line bg-paper px-3.5 py-2.5 text-sm focus:outline-none focus:border-ink" />
+        <button type="submit" class="bg-ink text-paper text-[11px] uppercase tracking-[0.14em] px-4 py-2.5 hover:bg-muted transition-colors" data-i18n="chatSend">Отправить</button>
       </form>
     </div>
   </div>
 
+  <!-- Toast Notice -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-ink text-paper text-xs uppercase tracking-[0.14em] px-5 py-3 shadow-lg hidden"></div>
+
   <script>
-    const STUDIO_DATA = {
-      phone: '+996 555 230 571',
-      waNumber: '996555230571',
-      tiers: [
-        {
-          id: 'art_top',
-          name: { ru: 'Art Top Nail мастер Гулайым', kg: 'Art Top Nail мастер Гулайым' },
-          short: { ru: 'Art Top Гулайым', kg: 'Art Top Гулайым' },
-          badge: { ru: 'Основатель / VIP', kg: 'Негиздөөчү / VIP' },
-          prices: { extension: 2500, restoration: 1700, gel: 1500, french: 300, design: 150 }
-        },
-        {
-          id: 'top',
-          name: { ru: 'Top Nail мастер', kg: 'Top Nail мастер' },
-          short: { ru: 'Top Nail', kg: 'Top Nail' },
-          badge: { ru: 'Выбор клиентов', kg: 'Эң көп тандалган' },
-          prices: { extension: 1700, restoration: 1300, gel: 1000, french: 300, design: 100 }
-        },
-        {
-          id: 'master',
-          name: { ru: 'Nail мастер', kg: 'Nail мастер' },
-          short: { ru: 'Nail мастер', kg: 'Nail мастер' },
-          badge: { ru: 'Баланс цены', kg: 'Оптималдуу баа' },
-          prices: { extension: 1400, restoration: 1000, gel: 800, french: 200, design: 50 }
-        },
-        {
-          id: 'junior',
-          name: { ru: 'Юниор Nail мастер', kg: 'Юниор Nail мастер' },
-          short: { ru: 'Юниор', kg: 'Юниор' },
-          badge: { ru: 'Доступно', kg: 'Жеткиликтүү' },
-          prices: { extension: 1000, restoration: 800, gel: 700, french: 200, design: 50 }
-        },
-        {
-          id: 'intern',
-          name: { ru: 'Стажёр Nail мастер', kg: 'Стажёр Nail мастер' },
-          short: { ru: 'Стажёр', kg: 'Стажёр' },
-          badge: { ru: 'От 500 сом', kg: '500 сомдон' },
-          prices: { extension: 800, restoration: 600, gel: 500, french: 200, design: 50 }
-        }
-      ],
-      branches: [
-        {
-          id: 'yunusalieva',
-          title: { ru: '7 микрорайон · Юнусалиева, 173', kg: '7-кичирайон · Юнусалиев көч., 173' },
-          detail: { ru: '1–2 этаж, Октябрьский район, Бишкек', kg: '1–2-кабат, Октябрь району, Бишкек' },
-          hours: { ru: 'Ежедневно 10:00–20:00', kg: 'Күн сайын 10:00–20:00' }
-        },
-        {
-          id: 'chuy',
-          title: { ru: 'Проспект Чуй, 368', kg: 'Чүй проспектиси, 368' },
-          detail: { ru: '1 этаж, Ленинский район · по записи', kg: '1-кабат, Ленин району · алдын ала жазылуу' },
-          hours: { ru: 'Ежедневно 10:00–20:00', kg: 'Күн сайын 10:00–20:00' }
-        },
-        {
-          id: 'mkr5',
-          title: { ru: '5 микрорайон', kg: '5-кичирайон' },
-          detail: { ru: 'Октябрьский район, Бишкек', kg: 'Октябрь району, Бишкек' },
-          hours: { ru: 'Ежедневно 10:00–20:00', kg: 'Күн сайын 10:00–20:00' }
-        }
-      ]
-    };
+    const BRANCHES = [
+      { id: 'erkindik', name: { ru: 'Эркиндик, 35', kg: 'Эркиндик бул., 35' }, sub: { ru: 'Флагманский бутик · 4.9★', kg: 'Башкы бутик · 4.9★' }, hours: { ru: 'Ежедневно 10:00–20:00', kg: 'Күн сайын 10:00–20:00' } },
+      { id: 'asiamall', name: { ru: 'ТРЦ Asia Mall', kg: 'Asia Mall СБ' }, sub: { ru: 'пр. Ч. Айтматова, 3 · 2 эт., B-29', kg: 'Ч. Айтматов пр., 3 · 2-кабат, B-29' }, hours: { ru: 'С 10:00 ежедневно', kg: 'Күн сайын 10:00дөн' } },
+      { id: 'toktogula', name: { ru: 'ул. Токтогула, 93', kg: 'Токтогул көч., 93' }, sub: { ru: 'Центр Бишкека', kg: 'Бишкек борбору' }, hours: { ru: 'Ежедневно 10:00–20:00', kg: 'Күн сайын 10:00–20:00' } },
+      { id: 'tsum', name: { ru: 'ТЦ ЦУМ-1', kg: 'ЦУМ-1 СБ' }, sub: { ru: 'Шопокова / Чуй', kg: 'Шопоков / Чүй' }, hours: { ru: 'Ежедневно 10:00–20:00', kg: 'Күн сайын 10:00–20:00' } }
+    ];
+
+    const PRODUCTS = [
+      {
+        id: 'BN-01',
+        cat: 'dresses',
+        name: { ru: 'Вечернее платье с драпировкой', kg: 'Кечки көйнөк (драпировка)' },
+        desc: { ru: 'Праздничная модель собственного пошива. Чёткая линия талии, плотный шёлк.', kg: 'Өз өндүрүшүбүздөн майрамдык модель. Бели бекем, тыгыз жибек.' },
+        price: 15500,
+        sizes: ['XS (34)', 'S (36)', 'M (38)', 'L (40)'],
+        stock: ['erkindik', 'asiamall', 'tsum'],
+        shape: 'dress'
+      },
+      {
+        id: 'BN-02',
+        cat: 'suits',
+        name: { ru: 'Структурный жилет', kg: 'Структуралуу жилет' },
+        desc: { ru: 'Плотная костюмная ткань, идеальная посадка для офиса и вечернего образа.', kg: 'Тыгыз костюм кездеме, кеңсеге жана кечки образга ылайыктуу.' },
+        price: 10500,
+        sizes: ['XS (34)', 'S (36)', 'M (38)'],
+        stock: ['erkindik', 'toktogula'],
+        shape: 'vest'
+      },
+      {
+        id: 'BN-03',
+        cat: 'tops',
+        name: { ru: 'Атласная блуза', kg: 'Атлас блуза' },
+        desc: { ru: 'Мягкий атласный блеск, базовый крой под юбку или брюки.', kg: 'Жумшак атлас жалтырагы, юбка же шымга ыңгайлуу базалык крой.' },
+        price: 3500,
+        sizes: ['XS (34)', 'S (36)', 'M (38)', 'L (40)'],
+        stock: ['erkindik', 'asiamall', 'toktogula', 'tsum'],
+        shape: 'blouse'
+      },
+      {
+        id: 'BN-04',
+        cat: 'dresses',
+        name: { ru: 'Платье-пиджак', kg: 'Көйнөк-пиджак' },
+        desc: { ru: 'Приталенный силуэт с акцентом на плечи. Универсальный вариант для мероприятий.', kg: 'Ийинге басым жасалган силуэт. Ар кандай иш-чараларга ылайыктуу.' },
+        price: 2500,
+        sizes: ['S (36)', 'M (38)', 'L (40)'],
+        stock: ['asiamall', 'tsum'],
+        shape: 'blazer'
+      },
+      {
+        id: 'BN-05',
+        cat: 'suits',
+        name: { ru: 'Льняной костюм-двойка с юбкой', kg: 'Зыгыр костюм-экилик (юбка)' },
+        desc: { ru: 'Лёгкий дышащий лён на тёплый сезон. Топ и юбка в едином оттенке.', kg: 'Жылуу сезонго жеңил зыгыр кездеме. Топ жана юбка бир түстө.' },
+        price: 2000,
+        sizes: ['XS (34)', 'S (36)', 'M (38)', 'L (40)'],
+        stock: ['erkindik', 'asiamall', 'toktogula'],
+        shape: 'suit'
+      },
+      {
+        id: 'BN-06',
+        cat: 'tops',
+        name: { ru: 'Укороченный кардиган', kg: 'Кыска кардиган' },
+        desc: { ru: 'Мягкий трикотаж на каждый день, отлично сочетается с юбками-миди.', kg: 'Күнүмдүк жумшак трикотаж, миди юбкалар менен сонун жарашат.' },
+        price: 1500,
+        sizes: ['XS (34)', 'S (36)', 'M (38)'],
+        stock: ['erkindik', 'toktogula', 'tsum'],
+        shape: 'cardigan'
+      }
+    ];
 
     const I18N = {
       ru: {
-        cityTag: 'Бишкек',
-        navPricing: 'Прайс',
-        navBranches: 'Филиалы',
-        navAi: 'ИИ-Консультант',
-        btnBookShort: 'Записаться',
-        heroKicker: 'Сеть студий маникюра в Бишкеке · @g.nails.studio',
-        heroTitle: 'Идеальный маникюр с онлайн-записью за 30 секунд',
-        heroSubtitle: 'Пять категорий мастеров от стажёра до Art Top мастера Гулайым, прозрачный прайс в сомах и удобные филиалы по Бишкеку. Ежедневно с 10:00 до 20:00.',
-        heroBookCta: 'Выбрать мастера и время',
-        heroAiCta: 'Спросить ИИ-ассистента',
-        statFollowers: 'Подписчиков',
-        statTiers: 'Уровней мастеров',
-        statHours: 'Ежедневно',
-        heroBadgeLabel: 'Популярная услуга',
-        heroBadgeService: 'Гель-лак + укрепление · от 500 сом',
-        heroBadgeLink: 'Прайс',
-        pricingKicker: 'Прозрачный прайс-лист',
-        pricingTitle: 'Выберите уровень мастера',
-        pricingDesc: 'Нажмите на категорию мастера и отметьте нужные процедуры, чтобы сразу увидеть точную стоимость и перейти к записи.',
-        selectedCategoryLabel: 'Выбранная категория',
-        baseServicesHeading: 'Основные процедуры (выберите одну)',
-        addonsHeading: 'Дополнительно (по желанию)',
-        svcExtension: 'Наращивание ногтей',
-        svcRestoration: 'Реставрация',
-        svcGel: 'Гель-лак + укрепление',
-        addonFrench: 'Френч',
-        addonDesign: 'Дизайн (от)',
-        noneSelected: 'Не выбрано',
-        calcHeading: 'Ваш расчёт',
-        calcMasterLabel: 'Мастер',
-        calcServiceLabel: 'Процедура',
-        calcAddonsLabel: 'Дополнительно',
-        calcTotalLabel: 'Итого',
-        calcBookCta: 'Записаться на эту услугу',
-        calcPayNote: 'Оплата в студии: наличные, перевод на карту или QR-оплата',
-        fullTableTitle: 'Сравнение всех 5 категорий',
-        colMaster: 'Мастер',
-        colExt: 'Наращивание',
-        colRest: 'Реставрация',
-        colGel: 'Гель-лак + укр.',
-        colFrench: 'Френч',
-        colDesign: 'Дизайн',
-        fromPrefix: 'от ',
-        currency: 'сом',
-        branchesKicker: 'Бишкек · Ежедневно 10:00–20:00',
-        branchesTitle: 'Филиалы G. Nails Studio',
-        branchBookBtn: 'Записаться сюда',
-        aiBannerKicker: 'Умный сервис 24/7',
-        aiBannerTitle: 'ИИ-консультант отвечает клиентам даже ночью',
-        aiBannerDesc: 'Откройте встроенного ассистента и протестируйте, как он мгновенно подсказывает цены по всем 5 категориям мастеров, адреса филиалов в Бишкеке и помогает оформить запись на русском и кыргызском языках.',
-        aiBannerCta: 'Протестировать ИИ-чат',
-        footerHours: 'Ежедневно 10:00–20:00',
-        floatingAiLabel: 'ИИ-Консультант',
-        bookKicker: 'Онлайн-запись',
-        bookTitle: 'Запись в G. Nails Studio',
-        fieldBranch: 'Филиал',
-        fieldTier: 'Категория мастера',
-        fieldService: 'Процедура',
-        fieldDate: 'Дата',
-        fieldTime: 'Время',
-        fieldName: 'Ваше имя',
-        fieldPhone: 'Телефон / WhatsApp',
-        bookEstLabel: 'Ориентировочно',
-        bookSubmit: 'Подтвердить запись',
-        bookErrFields: 'Пожалуйста, укажите имя, телефон и дату записи.',
-        bookConfirmedTag: 'Заявка готова',
-        bookConfirmedTitle: 'Ждём вас в G. Nails Studio',
-        bookConfirmedSub: 'Детали вашей записи сформированы. В рабочей версии заявка сразу отправляется администратору в WhatsApp и Telegram.',
-        bookWaCta: 'Отправить в WhatsApp студии',
-        bookResetCta: 'Создать новую запись',
-        chatTitle: 'ИИ-Консультант',
-        chatSub: 'Демо 24/7 · отвечает на RU и KG',
+        topBanner: 'Доставка по Бишкеку за ~2 часа (180–300 сом) · Регионы, Казахстан и Россия',
+        navCatalog: 'Коллекция',
+        navBranches: 'Бутики',
+        navAi: 'ИИ-Стилист',
+        btnBag: 'Корзина',
+        heroKicker: 'Женский бренд собственного производства · Бишкек',
+        heroTitle: 'Вечерняя и базовая коллекция с живым наличием по филиалам',
+        heroSubtitle: 'Проверяйте размеры EU XS (34) – L (40) в нужном бутике Бишкека без ожидания ответа в WhatsApp и оформляйте доставку за пару кликов.',
+        heroShopCta: 'Смотреть коллекцию',
+        heroAiCta: 'Спросить ИИ-стилиста',
+        statFollowers: 'В Instagram',
+        statBranches: 'Бутика в Бишкеке',
+        statSince: 'Собств. пошив',
+        heroNoteLabel: 'Оплата и доставка',
+        heroNoteVal: 'MBank · Optima · Kaspi · Наличные',
+        catKicker: 'Демо-каталог с ценовыми ориентирами Бишкека',
+        catTitle: 'Коллекция и наличие',
+        allCats: 'Все',
+        catDresses: 'Платья',
+        catSuits: 'Костюмы',
+        catTops: 'Топы / Блузы',
+        allBranchesOpt: 'Все бутики Бишкека',
+        inStockAt: 'В наличии:',
+        openItemBtn: 'Выбрать размер',
+        noItemsFound: 'В выбранном бутике пока нет моделей этой категории.',
+        branchesKicker: 'Бишкек · Самовывоз и примерка',
+        branchesTitle: 'Наши бутики',
+        showStockBtn: 'Показать наличие',
+        aiBannerKicker: 'Без ожидания ответа в WhatsApp',
+        aiBannerTitle: 'ИИ-стилист отвечает 24/7 по размерам и наличию в каждом филиале',
+        aiBannerDesc: 'Клиент сразу узнаёт, есть ли нужный размер EU XS–L на Эркиндик 35 или в Asia Mall, получает расчёт доставки (180–300 сом по Бишкеку) и оформляет заказ без долгой переписки.',
+        aiBannerCta: 'Открыть ИИ-чат',
+        footerPay: 'MBank / Optima / Kaspi',
+        floatingAi: 'ИИ-Стилист',
+        pdKicker: 'Карточка модели',
+        selectSizeLabel: 'Размер (EU)',
+        branchAvailLabel: 'Наличие в бутиках Бишкека',
+        addToBagBtn: 'Добавить в корзину',
+        addedToast: 'Добавлено в корзину',
+        bagTitle: 'Корзина',
+        bagEmpty: 'Ваша корзина пока пуста.',
+        deliveryLabel: 'Способ получения',
+        delBishkek: 'Курьер по Бишкеку ~2 часа (+250 сом)',
+        delRegion: 'Регионы КР (+300 сом)',
+        delPickup: 'Самовывоз из бутика (0 сом)',
+        subtotalLabel: 'Товары',
+        deliveryCostLabel: 'Доставка',
+        totalLabel: 'Итого',
+        orderWaBtn: 'Оформить заказ через WhatsApp',
+        payHint: 'Оплата: MBank, Optima, Kaspi (+996 500 080 309)',
+        chatTitle: 'ИИ-Стилист Bonnitto',
+        chatSub: 'Демо 24/7 · ответы на RU и KG',
         chatSend: 'Отправить',
-        chatPlaceholder: 'Спросите про цены, филиалы или запись...',
-        chatWelcome: 'Здравствуйте! Я ИИ-консультант G. Nails Studio в Бишкеке. Подскажу цены по всем 5 категориям мастеров, адреса филиалов или помогу записаться.',
-        quickChips: [
-          'Сколько стоит гель-лак?',
-          'Цены у Гулайым',
-          'Адреса филиалов',
-          'Как оплатить?'
-        ]
+        chatPlaceholder: 'Спросите про размеры, филиалы или доставку...',
+        chatWelcome: 'Здравствуйте! Я ИИ-стилист Bonnitto в Бишкеке. Подскажу наличие в бутиках (Эркиндик 35, Asia Mall, Токтогула 93, ЦУМ-1), размеры EU XS–L и условия доставки.',
+        quickChips: ['Где бутики?', 'Есть вечерние платья?', 'Сколько доставка?', 'Какие размеры?']
       },
       kg: {
-        cityTag: 'Бишкек',
-        navPricing: 'Баалар',
-        navBranches: 'Филиалдар',
-        navAi: 'ИИ-Кеңешчи',
-        btnBookShort: 'Жазылуу',
-        heroKicker: 'Бишкектеги маникюр студиялар тармагы · @g.nails.studio',
-        heroTitle: '30 секундда онлайн жазылуу менен идеалдуу маникюр',
-        heroSubtitle: 'Стажёрдон баштап Art Top мастер Гулайымга чейин 5 категория, сом менен так баалар жана Бишкектеги ыңгайлуу филиалдар. Күн сайын 10:00–20:00.',
-        heroBookCta: 'Мастер жана убакыт тандоо',
-        heroAiCta: 'ИИ-кеңешчиден суроо',
-        statFollowers: 'Катталуучу',
-        statTiers: 'Мастер деңгээли',
-        statHours: 'Күн сайын',
-        heroBadgeLabel: 'Популярдуу кызмат',
-        heroBadgeService: 'Гель-лак + бекемдөө · 500 сомдон',
-        heroBadgeLink: 'Баалар',
-        pricingKicker: 'Ачык прайс-лист',
-        pricingTitle: 'Мастердин деңгээлин тандаңыз',
-        pricingDesc: 'Мастердин категориясын жана керектүү кызматты белгилеп, так бааны дароо көрүңүз да жазылууга өтүңүз.',
-        selectedCategoryLabel: 'Тандалган категория',
-        baseServicesHeading: 'Негизги кызматтар (бирин тандаңыз)',
-        addonsHeading: 'Кошумча (каалоо боюнча)',
-        svcExtension: 'Тырмак өстүрүү (Наращивание)',
-        svcRestoration: 'Реставрация',
-        svcGel: 'Гель-лак + бекемдөө',
-        addonFrench: 'Френч',
-        addonDesign: 'Дизайн (баштап)',
-        noneSelected: 'Тандалган жок',
-        calcHeading: 'Сиздин эсеп',
-        calcMasterLabel: 'Мастер',
-        calcServiceLabel: 'Кызмат',
-        calcAddonsLabel: 'Кошумча',
-        calcTotalLabel: 'Жалпы',
-        calcBookCta: 'Ушул кызматка жазылуу',
-        calcPayNote: 'Төлөм студияда: накталай, картага которуу же QR аркылуу',
-        fullTableTitle: 'Бардык 5 категорияны салыштыруу',
-        colMaster: 'Мастер',
-        colExt: 'Өстүрүү',
-        colRest: 'Реставрация',
-        colGel: 'Гель-лак + бек.',
-        colFrench: 'Френч',
-        colDesign: 'Дизайн',
-        fromPrefix: '',
-        currency: 'сом',
-        branchesKicker: 'Бишкек · Күн сайын 10:00–20:00',
-        branchesTitle: 'G. Nails Studio филиалдары',
-        branchBookBtn: 'Бул филиалга жазылуу',
-        aiBannerKicker: 'Акылдуу сервис 24/7',
-        aiBannerTitle: 'ИИ-кеңешчи кардарларга түнкүсүн да жооп берет',
-        aiBannerDesc: 'Кыналган ассистентти ачып көрүңүз: ал бардык 5 категориянын бааларын, Бишкектеги филиалдардын дарегин орусча жана кыргызча дароо айтып берет.',
-        aiBannerCta: 'ИИ-чатты текшерүү',
-        footerHours: 'Күн сайын 10:00–20:00',
-        floatingAiLabel: 'ИИ-Кеңешчи',
-        bookKicker: 'Онлайн жазылуу',
-        bookTitle: 'G. Nails Studio жазылуу',
-        fieldBranch: 'Филиал',
-        fieldTier: 'Мастер категориясы',
-        fieldService: 'Кызмат',
-        fieldDate: 'Күнү',
-        fieldTime: 'Убакыт',
-        fieldName: 'Атыңыз',
-        fieldPhone: 'Телефон / WhatsApp',
-        bookEstLabel: 'Болжолдуу баа',
-        bookSubmit: 'Жазылууну ырастоо',
-        bookErrFields: 'Сураныч, атыңызды, телефонуңузду жана күндү толтуруңуз.',
-        bookConfirmedTag: 'Өтүнмө даяр',
-        bookConfirmedTitle: 'Сизди G. Nails Studio күтөт',
-        bookConfirmedSub: 'Жазылуу маалыматы даярдалды. Иштеп жаткан версияда бул дароо администратордун WhatsApp жана Telegram номерине кетет.',
-        bookWaCta: 'Студиянын WhatsApp номерине жөнөтүү',
-        bookResetCta: 'Жаңы жазылуу түзүү',
-        chatTitle: 'ИИ-Кеңешчи',
+        topBanner: 'Бишкек боюнча ~2 саатта жеткирүү (180–300 сом) · Аймактар, Казакстан, Россия',
+        navCatalog: 'Коллекция',
+        navBranches: 'Бутиктер',
+        navAi: 'ИИ-Стилист',
+        btnBag: 'Себет',
+        heroKicker: 'Өз өндүрүшүбүздөгү айымдар бренди · Бишкек',
+        heroTitle: 'Кечки жана базалык коллекция — филиалдардагы так бар болушу',
+        heroSubtitle: 'WhatsApp жообун күтпөй туруп EU XS (34) – L (40) өлчөмдөрүн керектүү бутиктен текшерип, жеткирүүнү бир нече чыкылдатуу менен заказ кылыңыз.',
+        heroShopCta: 'Коллекцияны көрүү',
+        heroAiCta: 'ИИ-стилисттен суроо',
+        statFollowers: 'Instagram',
+        statBranches: 'Бишкек бутиги',
+        statSince: 'Өз өндүрүш',
+        heroNoteLabel: 'Төлөм жана жеткирүү',
+        heroNoteVal: 'MBank · Optima · Kaspi · Накталай',
+        catKicker: 'Бишкек баа багыттары менен демо-каталог',
+        catTitle: 'Коллекция жана бар болушу',
+        allCats: 'Баары',
+        catDresses: 'Көйнөктөр',
+        catSuits: 'Костюмдар',
+        catTops: 'Топ / Блуза',
+        allBranchesOpt: 'Бишкектеги бардык бутиктер',
+        inStockAt: 'Бар:',
+        openItemBtn: 'Өлчөм тандоо',
+        noItemsFound: 'Тандалган бутикте бул категория азырынча жок.',
+        branchesKicker: 'Бишкек · Өзү алып кетүү жана кийип көрүү',
+        branchesTitle: 'Биздин бутиктер',
+        showStockBtn: 'Бар товарларды көрүү',
+        aiBannerKicker: 'WhatsApp жообун күтпөй',
+        aiBannerTitle: 'ИИ-стилист 24/7 өлчөмдөр жана филиалдар боюнча жооп берет',
+        aiBannerDesc: 'Кардар EU XS–L өлчөмдөрүнүн Эркиндик 35 же Asia Mall бутигинде бар-жогун дароо билип, жеткирүү эсебин (180–300 сом) алат.',
+        aiBannerCta: 'ИИ-чатты ачуу',
+        footerPay: 'MBank / Optima / Kaspi',
+        floatingAi: 'ИИ-Стилист',
+        pdKicker: 'Модель карточкасы',
+        selectSizeLabel: 'Өлчөм (EU)',
+        branchAvailLabel: 'Бишкек бутиктеринде бар болушу',
+        addToBagBtn: 'Себетке кошуу',
+        addedToast: 'Себетке кошулду',
+        bagTitle: 'Себет',
+        bagEmpty: 'Себетиңиз азырынча бош.',
+        deliveryLabel: 'Алуу ыкмасы',
+        delBishkek: 'Бишкек курьер ~2 саат (+250 сом)',
+        delRegion: 'КР аймактары (+300 сом)',
+        delPickup: 'Бутиктен алуу (0 сом)',
+        subtotalLabel: 'Товарлар',
+        deliveryCostLabel: 'Жеткирүү',
+        totalLabel: 'Жалпы',
+        orderWaBtn: 'WhatsApp аркылуу заказ берүү',
+        payHint: 'Төлөм: MBank, Optima, Kaspi (+996 500 080 309)',
+        chatTitle: 'Bonnitto ИИ-Стилист',
         chatSub: 'Демо 24/7 · RU жана KG тилдеринде',
         chatSend: 'Жөнөтүү',
-        chatPlaceholder: 'Баалар, филиалдар же жазылуу тууралуу сураңыз...',
-        chatWelcome: 'Саламатсызбы! Мен Бишкектеги G. Nails Studio ИИ-кеңешчисимин. Бардык 5 мастер категориясынын бааларын, филиал даректерин айтып берем же жазылууга жардам берем.',
-        quickChips: [
-          'Гель-лак канча турат?',
-          'Гулайымдын баалары',
-          'Филиалдар кайда?',
-          'Кантип төлөсө болот?'
-        ]
+        chatPlaceholder: 'Өлчөм, филиал же жеткирүү тууралуу сураңыз...',
+        chatWelcome: 'Саламатсызбы! Мен Бишкектеги Bonnitto ИИ-стилистимин. Бутиктердеги (Эркиндик 35, Asia Mall, Токтогул 93, ЦУМ-1) бар болушун, EU XS–L өлчөмдөрүн жана жеткирүүнү айтып берем.',
+        quickChips: ['Бутиктер кайда?', 'Кечки көйнөктөр барбы?', 'Жеткирүү канча?', 'Кандай өлчөмдөр бар?']
       }
     };
 
     const state = {
       lang: 'ru',
-      selectedTierId: 'top',
-      selectedBase: 'gel',
-      addons: { french: false, design: false },
-      selectedBranchId: 'yunusalieva',
+      cat: 'all',
+      branchFilter: 'all',
+      bag: [],
+      delivery: 'bishkek',
       chatHistory: []
     };
 
-    function t(key) {
-      return I18N[state.lang][key] || key;
+    function t(k) { return I18N[state.lang][k] || k; }
+    function som(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' сом'; }
+
+    function garmentSvg(shape) {
+      const shapes = {
+        dress: `<path d="M98 46 L86 82 C82 96, 94 108, 100 112 L80 236 C100 242, 140 242, 160 236 L140 112 C146 108, 158 96, 154 82 L142 46" fill="#FAF8F5" stroke="#121110" stroke-width="1.2"/><path d="M98 46 C108 62, 132 62, 142 46" fill="none" stroke="#121110" stroke-width="1.2"/><line x1="100" y1="112" x2="140" y2="112" stroke="#121110" stroke-width="0.9"/>`,
+        vest: `<path d="M88 52 L106 52 L120 90 L134 52 L152 52 L158 190 L120 206 L82 190 Z" fill="#FAF8F5" stroke="#121110" stroke-width="1.2"/><circle cx="120" cy="116" r="2.2" fill="#121110"/><circle cx="120" cy="142" r="2.2" fill="#121110"/><circle cx="120" cy="168" r="2.2" fill="#121110"/>`,
+        blouse: `<path d="M74 68 L104 52 L136 52 L166 68 L178 136 L154 140 L148 98 L146 196 L94 196 L92 98 L86 140 L62 136 Z" fill="#FAF8F5" stroke="#121110" stroke-width="1.2"/><path d="M104 52 C112 70, 128 70, 136 52" fill="none" stroke="#121110" stroke-width="1"/>`,
+        blazer: `<path d="M84 56 L104 46 L136 46 L156 56 L168 128 L148 132 L158 228 L82 228 L92 132 L72 128 Z" fill="#FAF8F5" stroke="#121110" stroke-width="1.2"/><path d="M104 46 L120 112 L136 46" fill="none" stroke="#121110" stroke-width="1"/><line x1="88" y1="142" x2="152" y2="142" stroke="#121110" stroke-width="0.9"/>`,
+        suit: `<path d="M84 56 L156 56 L152 118 L88 118 Z" fill="#FAF8F5" stroke="#121110" stroke-width="1.2"/><path d="M88 130 L152 130 L166 234 L74 234 Z" fill="#FAF8F5" stroke="#121110" stroke-width="1.2"/>`,
+        cardigan: `<path d="M78 66 L106 54 L134 54 L162 66 L174 148 L152 152 L148 106 L146 184 L94 184 L92 106 L88 152 L66 148 Z" fill="#FAF8F5" stroke="#121110" stroke-width="1.2"/><line x1="120" y1="78" x2="120" y2="184" stroke="#121110" stroke-width="1"/><circle cx="120" cy="108" r="2" fill="#121110"/><circle cx="120" cy="136" r="2" fill="#121110"/><circle cx="120" cy="164" r="2" fill="#121110"/>`
+      };
+      return `<svg viewBox="0 0 240 270" class="w-full h-full" aria-hidden="true">${shapes[shape] || shapes.dress}</svg>`;
     }
 
-    function formatSom(num, hasFrom) {
-      const formatted = num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-      if (state.lang === 'kg') {
-        return hasFrom ? `${formatted} сомдон` : `${formatted} сом`;
-      }
-      return hasFrom ? `от ${formatted} сом` : `${formatted} сом`;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2200);
     }
 
-    function getTier(id) {
-      return STUDIO_DATA.tiers.find((item) => item.id === id) || STUDIO_DATA.tiers[1];
-    }
-
-    function getBaseServiceLabel(key) {
-      if (key === 'extension') return t('svcExtension');
-      if (key === 'restoration') return t('svcRestoration');
-      return t('svcGel');
-    }
-
-    function computeTotal(tier, baseKey, addons) {
-      const base = tier.prices[baseKey] || 0;
-      const fr = addons.french ? tier.prices.french : 0;
-      const ds = addons.design ? tier.prices.design : 0;
-      return { total: base + fr + ds, hasFrom: Boolean(addons.design) };
-    }
-
-    function renderStaticText() {
+    function renderStatic() {
       document.documentElement.lang = state.lang;
       document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const key = el.getAttribute('data-i18n');
-        if (I18N[state.lang][key] !== undefined) {
-          el.textContent = I18N[state.lang][key];
-        }
+        const k = el.getAttribute('data-i18n');
+        if (I18N[state.lang][k] !== undefined) el.textContent = I18N[state.lang][k];
       });
       document.getElementById('chatInput').placeholder = t('chatPlaceholder');
-      const ruBtn = document.getElementById('langRuBtn');
-      const kgBtn = document.getElementById('langKgBtn');
-      if (state.lang === 'ru') {
-        ruBtn.className = 'px-2.5 py-1.5 font-medium transition-colors bg-espresso text-ivory';
-        kgBtn.className = 'px-2.5 py-1.5 font-medium transition-colors text-taupe hover:text-espresso';
-      } else {
-        kgBtn.className = 'px-2.5 py-1.5 font-medium transition-colors bg-espresso text-ivory';
-        ruBtn.className = 'px-2.5 py-1.5 font-medium transition-colors text-taupe hover:text-espresso';
-      }
+      document.getElementById('langRuBtn').className = state.lang === 'ru' ? 'px-2.5 py-1.5 font-medium bg-ink text-paper transition-colors' : 'px-2.5 py-1.5 font-medium text-muted hover:text-ink transition-colors';
+      document.getElementById('langKgBtn').className = state.lang === 'kg' ? 'px-2.5 py-1.5 font-medium bg-ink text-paper transition-colors' : 'px-2.5 py-1.5 font-medium text-muted hover:text-ink transition-colors';
     }
 
-    function renderTierTabs() {
-      const container = document.getElementById('tierTabs');
-      container.innerHTML = STUDIO_DATA.tiers.map((tier) => {
-        const active = tier.id === state.selectedTierId;
-        return `
-          <button type="button" data-tier-id="${tier.id}" class="p-4 text-left border-b lg:border-b-0 border-r border-stoneLine last:border-r-0 transition-colors ${active ? 'bg-espresso text-ivory' : 'hover:bg-stoneSoft text-espresso'}">
-            <span class="block text-[10px] uppercase tracking-[0.16em] ${active ? 'text-stoneLine/75' : 'text-taupe'}">${tier.badge[state.lang]}</span>
-            <span class="block font-serif text-lg sm:text-xl mt-1 leading-tight">${tier.short[state.lang]}</span>
-            <span class="block text-xs mt-1.5 ${active ? 'text-stoneLine/90' : 'text-taupe'}">${formatSom(tier.prices.gel, false)}</span>
-          </button>
-        `;
-      }).join('');
-
-      container.querySelectorAll('[data-tier-id]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.selectedTierId = btn.getAttribute('data-tier-id');
-          renderPricingArea();
-          syncBookingSelects();
-        });
-      });
-    }
-
-    function renderPricingArea() {
-      renderTierTabs();
-      const tier = getTier(state.selectedTierId);
-      document.getElementById('activeTierTitle').textContent = tier.name[state.lang];
-      document.getElementById('activeTierBadge').textContent = tier.badge[state.lang];
-
-      const baseKeys = ['gel', 'restoration', 'extension'];
-      const baseList = document.getElementById('baseServiceList');
-      baseList.innerHTML = baseKeys.map((key) => {
-        const selected = state.selectedBase === key;
-        return `
-          <button type="button" data-base-key="${key}" class="w-full flex items-center justify-between gap-4 px-4 py-3.5 border transition-colors text-left ${selected ? 'border-espresso bg-stoneSoft/80' : 'border-stoneLine hover:border-taupe bg-ivory'}">
-            <span class="flex items-center gap-3">
-              <span class="w-4 h-4 rounded-full border flex items-center justify-center ${selected ? 'border-espresso' : 'border-taupe/60'}">
-                ${selected ? '<span class="w-2 h-2 rounded-full bg-espresso"></span>' : ''}
-              </span>
-              <span class="text-sm font-medium">${getBaseServiceLabel(key)}</span>
-            </span>
-            <span class="font-serif text-xl shrink-0">${formatSom(tier.prices[key], false)}</span>
-          </button>
-        `;
-      }).join('');
-
-      baseList.querySelectorAll('[data-base-key]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.selectedBase = btn.getAttribute('data-base-key');
-          renderPricingArea();
-          syncBookingSelects();
-        });
-      });
-
-      const addonList = document.getElementById('addonList');
-      const addonsMeta = [
-        { key: 'french', label: t('addonFrench'), price: formatSom(tier.prices.french, false) },
-        { key: 'design', label: t('addonDesign'), price: formatSom(tier.prices.design, true) }
+    function renderFilters() {
+      const bar = document.getElementById('catFilterBar');
+      const cats = [
+        { k: 'all', l: t('allCats') },
+        { k: 'dresses', l: t('catDresses') },
+        { k: 'suits', l: t('catSuits') },
+        { k: 'tops', l: t('catTops') }
       ];
-      addonList.innerHTML = addonsMeta.map((ad) => {
-        const checked = state.addons[ad.key];
-        return `
-          <button type="button" data-addon-key="${ad.key}" class="flex items-center justify-between gap-3 px-4 py-3 border transition-colors text-left ${checked ? 'border-espresso bg-stoneSoft/80' : 'border-stoneLine hover:border-taupe'}">
-            <span class="flex items-center gap-2.5 text-sm">
-              <span class="w-4 h-4 border flex items-center justify-center text-[11px] ${checked ? 'bg-espresso border-espresso text-ivory' : 'border-taupe/60'}">${checked ? '✓' : ''}</span>
-              <span>${ad.label}</span>
-            </span>
-            <span class="text-xs font-medium text-taupe">+ ${ad.price}</span>
-          </button>
-        `;
-      }).join('');
-
-      addonList.querySelectorAll('[data-addon-key]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const k = btn.getAttribute('data-addon-key');
-          state.addons[k] = !state.addons[k];
-          renderPricingArea();
-          syncBookingSelects();
+      bar.innerHTML = cats.map((c) => `
+        <button type="button" data-cat="${c.k}" class="px-3.5 py-2.5 transition-colors ${state.cat === c.k ? 'bg-ink text-paper' : 'text-muted hover:text-ink'}">${c.l}</button>
+      `).join('');
+      bar.querySelectorAll('[data-cat]').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.cat = b.getAttribute('data-cat');
+          renderFilters();
+          renderProducts();
         });
       });
 
-      // Summary
-      const calc = computeTotal(tier, state.selectedBase, state.addons);
-      document.getElementById('summaryTier').textContent = tier.short[state.lang];
-      document.getElementById('summaryService').textContent = getBaseServiceLabel(state.selectedBase);
-      const activeAddons = [];
-      if (state.addons.french) activeAddons.push(t('addonFrench'));
-      if (state.addons.design) activeAddons.push(t('addonDesign'));
-      document.getElementById('summaryAddons').textContent = activeAddons.length ? activeAddons.join(', ') : t('noneSelected');
-      document.getElementById('summaryTotal').textContent = formatSom(calc.total, calc.hasFrom);
+      const sel = document.getElementById('branchStockFilter');
+      sel.innerHTML = `<option value="all" ${state.branchFilter === 'all' ? 'selected' : ''}>${t('allBranchesOpt')}</option>` +
+        BRANCHES.map((br) => `<option value="${br.id}" ${state.branchFilter === br.id ? 'selected' : ''}>${br.name[state.lang]}</option>`).join('');
+    }
 
-      // Full comparison table
-      const tbody = document.getElementById('fullPriceTableBody');
-      tbody.innerHTML = STUDIO_DATA.tiers.map((row) => {
-        const isCurrent = row.id === state.selectedTierId;
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const filtered = PRODUCTS.filter((p) => {
+        const catOk = state.cat === 'all' || p.cat === state.cat;
+        const brOk = state.branchFilter === 'all' || p.stock.includes(state.branchFilter);
+        return catOk && brOk;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full border border-line bg-stoneBg/50 p-10 text-center text-sm text-muted">${t('noItemsFound')}</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((p) => {
+        const stockNames = p.stock.map((id) => BRANCHES.find((b) => b.id === id)?.name[state.lang]).join(' · ');
         return `
-          <tr class="${isCurrent ? 'bg-stoneSoft/70 font-medium' : 'hover:bg-stoneSoft/30'} transition-colors">
-            <td class="py-3.5 px-4">${row.name[state.lang]}</td>
-            <td class="py-3.5 px-4 whitespace-nowrap">${formatSom(row.prices.extension, false)}</td>
-            <td class="py-3.5 px-4 whitespace-nowrap">${formatSom(row.prices.restoration, false)}</td>
-            <td class="py-3.5 px-4 whitespace-nowrap">${formatSom(row.prices.gel, false)}</td>
-            <td class="py-3.5 px-4 whitespace-nowrap">${formatSom(row.prices.french, false)}</td>
-            <td class="py-3.5 px-4 whitespace-nowrap">${formatSom(row.prices.design, true)}</td>
-          </tr>
+          <article class="group flex flex-col border border-line bg-paper">
+            <div class="bg-stoneBg aspect-[4/5] p-6 relative flex items-center justify-center border-b border-line">
+              <span class="absolute top-3 left-3 text-[10px] uppercase tracking-[0.14em] text-muted">${p.id}</span>
+              <span class="absolute top-3 right-3 text-[10px] uppercase tracking-[0.12em] px-2 py-0.5 bg-paper border border-line text-ink">${p.stock.length}/4</span>
+              ${garmentSvg(p.shape)}
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-baseline justify-between gap-3">
+                  <h3 class="font-serif text-2xl leading-tight">${p.name[state.lang]}</h3>
+                  <span class="text-sm font-medium whitespace-nowrap">${som(p.price)}</span>
+                </div>
+                <p class="text-[11px] text-muted mt-2">${t('inStockAt')} ${stockNames}</p>
+              </div>
+              <button type="button" data-open-product="${p.id}" class="w-full border border-ink py-3 text-[11px] uppercase tracking-[0.16em] hover:bg-ink hover:text-paper transition-colors">
+                ${t('openItemBtn')}
+              </button>
+            </div>
+          </article>
         `;
       }).join('');
+
+      grid.querySelectorAll('[data-open-product]').forEach((btn) => {
+        btn.addEventListener('click', () => openProductDrawer(btn.getAttribute('data-open-product')));
+      });
+    }
+
+    function openProductDrawer(productId) {
+      const p = PRODUCTS.find((item) => item.id === productId);
+      if (!p) return;
+      let selectedSize = p.sizes[0];
+      const body = document.getElementById('productDrawerBody');
+
+      function draw() {
+        body.innerHTML = `
+          <div class="space-y-6">
+            <div class="bg-stoneBg border border-line aspect-[4/3] p-4 flex items-center justify-center">${garmentSvg(p.shape)}</div>
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-muted">${p.id}</p>
+              <div class="flex items-baseline justify-between gap-4 mt-1">
+                <h3 class="font-serif text-3xl">${p.name[state.lang]}</h3>
+                <span class="text-base font-medium whitespace-nowrap">${som(p.price)}</span>
+              </div>
+              <p class="text-sm text-muted leading-relaxed mt-3">${p.desc[state.lang]}</p>
+            </div>
+
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.16em] text-muted mb-2.5">${t('selectSizeLabel')}</p>
+              <div class="grid grid-cols-2 gap-2">
+                ${p.sizes.map((sz) => `
+                  <button type="button" data-pick-size="${sz}" class="py-2.5 border text-xs transition-colors ${selectedSize === sz ? 'bg-ink text-paper border-ink' : 'border-line hover:border-ink'}">${sz}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="border-t border-line pt-4">
+              <p class="text-[11px] uppercase tracking-[0.16em] text-muted mb-2.5">${t('branchAvailLabel')}</p>
+              <div class="space-y-2 text-xs">
+                ${BRANCHES.map((b) => {
+                  const has = p.stock.includes(b.id);
+                  return `<div class="flex justify-between"><span>${b.name[state.lang]}</span><span class="${has ? 'text-emerald-800 font-medium' : 'text-muted/60'}">${has ? (state.lang === 'kg' ? 'Бар' : 'В наличии') : (state.lang === 'kg' ? 'Жок' : 'Нет')}</span></div>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="addSelectedToBagBtn" class="w-full bg-ink text-paper py-4 text-xs uppercase tracking-[0.18em] hover:bg-muted transition-colors">
+            ${t('addToBagBtn')} · ${som(p.price)}
+          </button>
+        `;
+
+        body.querySelectorAll('[data-pick-size]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedSize = btn.getAttribute('data-pick-size');
+            draw();
+          });
+        });
+
+        document.getElementById('addSelectedToBagBtn').addEventListener('click', () => {
+          const existing = state.bag.find((i) => i.id === p.id && i.size === selectedSize);
+          if (existing) existing.qty += 1;
+          else state.bag.push({ id: p.id, size: selectedSize, qty: 1 });
+          updateBagBadge();
+          document.getElementById('productDrawer').classList.remove('open');
+          showToast(t('addedToast'));
+        });
+      }
+
+      draw();
+      document.getElementById('productDrawer').classList.add('open');
+    }
+
+    function updateBagBadge() {
+      const count = state.bag.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('bagCountBadge').textContent = String(count);
+    }
+
+    function renderBag() {
+      const box = document.getElementById('bagContent');
+      if (!state.bag.length) {
+        box.innerHTML = `<p class="text-sm text-muted py-12 text-center">${t('bagEmpty')}</p>`;
+        return;
+      }
+
+      const subtotal = state.bag.reduce((sum, item) => {
+        const p = PRODUCTS.find((pr) => pr.id === item.id);
+        return sum + (p ? p.price * item.qty : 0);
+      }, 0);
+      const delFee = state.delivery === 'bishkek' ? 250 : state.delivery === 'region' ? 300 : 0;
+      const total = subtotal + delFee;
+
+      const lines = state.bag.map((item, idx) => {
+        const p = PRODUCTS.find((pr) => pr.id === item.id);
+        return `
+          <div class="border border-line p-4 flex justify-between gap-3">
+            <div>
+              <p class="font-serif text-xl leading-tight">${p.name[state.lang]}</p>
+              <p class="text-xs text-muted mt-1">${item.size} · ${som(p.price)}</p>
+              <div class="flex items-center gap-3 mt-3 text-xs">
+                <button type="button" data-qty-minus="${idx}" class="w-6 h-6 border border-line hover:border-ink">−</button>
+                <span>${item.qty}</span>
+                <button type="button" data-qty-plus="${idx}" class="w-6 h-6 border border-line hover:border-ink">+</button>
+              </div>
+            </div>
+            <button type="button" data-qty-del="${idx}" class="text-muted hover:text-ink self-start text-lg leading-none">×</button>
+          </div>
+        `;
+      }).join('');
+
+      const orderSummaryRu = state.bag.map((i) => {
+        const p = PRODUCTS.find((pr) => pr.id === i.id);
+        return `${p.name.ru} (${i.size}) x${i.qty}`;
+      }).join(', ');
+      const waText = encodeURIComponent(`Здравствуйте! Хочу оформить заказ в Bonnitto:\n${orderSummaryRu}\nДоставка: ${state.delivery === 'bishkek' ? 'Бишкек (~2 ч)' : state.delivery === 'region' ? 'Регионы КР' : 'Самовывоз'}\nИтого: ${total} сом`);
+
+      box.innerHTML = `
+        <div class="space-y-3">${lines}</div>
+        <div class="border-t border-line pt-4">
+          <label for="deliverySelect" class="block text-[11px] uppercase tracking-[0.16em] text-muted mb-2">${t('deliveryLabel')}</label>
+          <select id="deliverySelect" class="w-full border border-line bg-paper px-3 py-2.5 text-xs focus:outline-none focus:border-ink">
+            <option value="bishkek" ${state.delivery === 'bishkek' ? 'selected' : ''}>${t('delBishkek')}</option>
+            <option value="region" ${state.delivery === 'region' ? 'selected' : ''}>${t('delRegion')}</option>
+            <option value="pickup" ${state.delivery === 'pickup' ? 'selected' : ''}>${t('delPickup')}</option>
+          </select>
+        </div>
+        <div class="border-t border-line pt-4 space-y-2 text-sm">
+          <div class="flex justify-between"><span class="text-muted">${t('subtotalLabel')}</span><span>${som(subtotal)}</span></div>
+          <div class="flex justify-between"><span class="text-muted">${t('deliveryCostLabel')}</span><span>${som(delFee)}</span></div>
+          <div class="flex justify-between pt-2 border-t border-line font-medium"><span>${t('totalLabel')}</span><span class="font-serif text-2xl">${som(total)}</span></div>
+        </div>
+        <a href="https://wa.me/996500502522?text=${waText}" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-ink text-paper py-4 text-xs uppercase tracking-[0.18em] hover:bg-muted transition-colors">${t('orderWaBtn')}</a>
+        <p class="text-[11px] text-muted text-center">${t('payHint')}</p>
+      `;
+
+      box.querySelector('#deliverySelect').addEventListener('change', (e) => {
+        state.delivery = e.target.value;
+        renderBag();
+      });
+      box.querySelectorAll('[data-qty-minus]').forEach((b) => b.addEventListener('click', () => {
+        const i = Number(b.getAttribute('data-qty-minus'));
+        if (state.bag[i].qty > 1) state.bag[i].qty -= 1;
+        else state.bag.splice(i, 1);
+        updateBagBadge(); renderBag();
+      }));
+      box.querySelectorAll('[data-qty-plus]').forEach((b) => b.addEventListener('click', () => {
+        const i = Number(b.getAttribute('data-qty-plus'));
+        state.bag[i].qty += 1;
+        updateBagBadge(); renderBag();
+      }));
+      box.querySelectorAll('[data-qty-del]').forEach((b) => b.addEventListener('click', () => {
+        state.bag.splice(Number(b.getAttribute('data-qty-del')), 1);
+        updateBagBadge(); renderBag();
+      }));
     }
 
     function renderBranches() {
-      const container = document.getElementById('branchCards');
-      container.innerHTML = STUDIO_DATA.branches.map((branch, idx) => `
-        <div class="border border-stoneLine bg-ivory p-6 flex flex-col justify-between gap-6">
+      const grid = document.getElementById('branchGrid');
+      grid.innerHTML = BRANCHES.map((b, i) => `
+        <div class="border border-line bg-paper p-6 flex flex-col justify-between gap-5">
           <div>
-            <p class="text-[11px] uppercase tracking-[0.18em] text-taupe mb-2">0${idx + 1}</p>
-            <h3 class="font-serif text-2xl leading-snug mb-2">${branch.title[state.lang]}</h3>
-            <p class="text-sm text-taupe">${branch.detail[state.lang]}</p>
-            <p class="text-xs uppercase tracking-[0.12em] text-espresso mt-4">${branch.hours[state.lang]}</p>
+            <p class="text-[10px] uppercase tracking-[0.18em] text-muted mb-2">0${i + 1}</p>
+            <h3 class="font-serif text-2xl">${b.name[state.lang]}</h3>
+            <p class="text-xs text-muted mt-1.5">${b.sub[state.lang]}</p>
+            <p class="text-[11px] uppercase tracking-[0.12em] text-ink mt-4">${b.hours[state.lang]}</p>
           </div>
-          <button type="button" data-branch-book="${branch.id}" class="w-full border border-espresso text-espresso text-xs uppercase tracking-[0.16em] py-3 hover:bg-espresso hover:text-ivory transition-colors">
-            ${t('branchBookBtn')}
-          </button>
+          <button type="button" data-filter-branch="${b.id}" class="w-full border border-ink py-2.5 text-[10px] uppercase tracking-[0.16em] hover:bg-ink hover:text-paper transition-colors">${t('showStockBtn')}</button>
         </div>
       `).join('');
 
-      container.querySelectorAll('[data-branch-book]').forEach((btn) => {
+      grid.querySelectorAll('[data-filter-branch]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          state.selectedBranchId = btn.getAttribute('data-branch-book');
-          openBookingDrawer();
+          state.branchFilter = btn.getAttribute('data-filter-branch');
+          renderFilters();
+          renderProducts();
+          document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
         });
       });
     }
 
-    function syncBookingSelects() {
-      const branchSel = document.getElementById('bookBranch');
-      branchSel.innerHTML = STUDIO_DATA.branches.map((b) =>
-        `<option value="${b.id}" ${b.id === state.selectedBranchId ? 'selected' : ''}>${b.title[state.lang]}</option>`
-      ).join('');
-
-      const tierSel = document.getElementById('bookTier');
-      tierSel.innerHTML = STUDIO_DATA.tiers.map((tr) =>
-        `<option value="${tr.id}" ${tr.id === state.selectedTierId ? 'selected' : ''}>${tr.name[state.lang]}</option>`
-      ).join('');
-
-      const svcSel = document.getElementById('bookService');
-      const tier = getTier(state.selectedTierId);
-      const opts = [
-        { k: 'gel', l: `${t('svcGel')} (${formatSom(tier.prices.gel, false)})` },
-        { k: 'restoration', l: `${t('svcRestoration')} (${formatSom(tier.prices.restoration, false)})` },
-        { k: 'extension', l: `${t('svcExtension')} (${formatSom(tier.prices.extension, false)})` }
-      ];
-      svcSel.innerHTML = opts.map((o) =>
-        `<option value="${o.k}" ${o.k === state.selectedBase ? 'selected' : ''}>${o.l}</option>`
-      ).join('');
-
-      const calc = computeTotal(tier, state.selectedBase, state.addons);
-      document.getElementById('bookEstPrice').textContent = formatSom(calc.total, calc.hasFrom);
-    }
-
-    function openBookingDrawer() {
-      syncBookingSelects();
-      const dateInput = document.getElementById('bookDate');
-      if (!dateInput.value) {
-        const tomorrow = new Date();
-        tomorrow.setDate(tomorrow.getDate() + 1);
-        dateInput.value = tomorrow.toISOString().split('T')[0];
+    function generateAiReply(msg) {
+      const q = msg.toLowerCase();
+      const kg = state.lang === 'kg';
+      if (q.includes('бутик') || q.includes('адрес') || q.includes('кайда') || q.includes('где') || q.includes('филиал')) {
+        return kg
+          ? 'Бишкекте 4 бутик бар: 1) Эркиндик бул., 35 (10:00–20:00), 2) Asia Mall, 2-кабат, B-29, 3) Токтогул көч., 93, 4) ЦУМ-1. WhatsApp: +996 500 50 25 22.'
+          : 'У нас 4 бутика в Бишкеке: 1) б-р Эркиндик, 35 (ежедневно 10:00–20:00), 2) ТРЦ Asia Mall (2 этаж, B-29), 3) ул. Токтогула, 93, 4) ТЦ ЦУМ-1. WhatsApp: +996 500 50 25 22.';
       }
-      document.getElementById('bookingForm').classList.remove('hidden');
-      document.getElementById('bookingSuccess').classList.add('hidden');
-      document.getElementById('bookingError').classList.add('hidden');
-      document.getElementById('bookingDrawer').classList.add('open');
-    }
-
-    function closeBookingDrawer() {
-      document.getElementById('bookingDrawer').classList.remove('open');
-    }
-
-    // AI Consultant Demo Engine (grounded strictly in verified studio facts)
-    function generateAiReply(userMsg) {
-      const q = userMsg.toLowerCase();
-      const isKg = state.lang === 'kg';
-
-      if (q.includes('гулайым') || q.includes('арт') || q.includes('art') || q.includes('топ')) {
-        return isKg
-          ? 'Art Top Nail мастер Гулайымдын баалары: тырмак өстүрүү 2 500 сом, реставрация 1 700 сом, гель-лак + бекемдөө 1 500 сом, френч 300 сом, дизайн 150 сомдон. Top Nail мастерде гель-лак 1 000 сом, өстүрүү 1 700 сом.'
-          : 'У Art Top Nail мастера Гулайым: наращивание 2 500 сом, реставрация 1 700 сом, гель-лак + укрепление 1 500 сом, френч 300 сом, дизайн от 150 сом. У Top Nail мастера гель-лак 1 000 сом, наращивание 1 700 сом.';
+      if (q.includes('достав') || q.includes('жеткир') || q.includes('курьер')) {
+        return kg
+          ? 'Бишкек боюнча ~2 саатта жеткирүү: 180–300 сом. КР аймактарына: 250–350 сом. Казакстан жана Россияга да жөнөтөбүз.'
+          : 'Доставка по Бишкеку за ~2 часа стоит 180–300 сом, по регионам КР 250–350 сом. Также отправляем в Казахстан и Россию.';
       }
-      if (q.includes('адрес') || q.includes('филиал') || q.includes('кайда') || q.includes('дарек') || q.includes('где')) {
-        return isKg
-          ? 'Бишкектеги филиалдарыбыз: 1) Юнусалиев көч., 173 (7-кичирайон), 2) Чүй проспектиси, 368 (алдын ала жазылуу), 3) 5-кичирайон. Күн сайын 10:00–20:00 иштейбиз. Тел: +996 555 230 571.'
-          : 'Наши филиалы в Бишкеке: 1) ул. Юнусалиева, 173 (7 м-н), 2) пр. Чуй, 368 (по записи), 3) 5 м-н. Работаем ежедневно с 10:00 до 20:00. Телефон: +996 555 230 571.';
+      if (q.includes('размер') || q.includes('өлчөм') || q.includes('size')) {
+        return kg
+          ? 'Бардык моделдерде EU өлчөмдөрү бар: XS (34), S (36), M (38), L (40). Кайсы модель кызыктырса, кайсы бутикте бар экенин дароо айтып берем.'
+          : 'Работаем по сетке EU: XS (34), S (36), M (38), L (40). В карточке каждой модели сразу видно наличие по всем 4 бутикам.';
       }
-      if (q.includes('оплат') || q.includes('төлө') || q.includes('qr') || q.includes('mbank') || q.includes('карт')) {
-        return isKg
-          ? 'Төлөмдү студияда накталай, картага которуу (MBank / O!Bank) же QR-код аркылуу кабыл алабыз.'
-          : 'Оплатить можно в студии наличными, переводом на карту (MBank / O!Bank) или по QR-коду.';
+      if (q.includes('плать') || q.includes('көйнөк') || q.includes('вечер')) {
+        return kg
+          ? 'Кечки көйнөк (15 500 сом) Эркиндик 35, Asia Mall жана ЦУМ-1 бутиктеринде бар. Көйнөк-пиджак (2 500 сом) Asia Mall жана ЦУМ-1де бар.'
+          : 'Вечернее платье с драпировкой (15 500 сом) есть на Эркиндик 35, в Asia Mall и ЦУМ-1. Платье-пиджак (2 500 сом) — в Asia Mall и ЦУМ-1.';
       }
-      if (q.includes('гель') || q.includes('цен') || q.includes('баа') || q.includes('скольк') || q.includes('канча') || q.includes('наращ')) {
-        return isKg
-          ? 'Гель-лак + бекемдөө: Стажёр 500 сом, Юниор 700 сом, Nail мастер 800 сом, Top Nail 1 000 сом, Art Top Гулайым 1 500 сом. Тырмак өстүрүү 800 сомдон 2 500 сомго чейин. Кайсы категорияга жазылгыңыз келет?'
-          : 'Гель-лак + укрепление: Стажёр 500 сом, Юниор 700 сом, Nail мастер 800 сом, Top Nail 1 000 сом, Art Top Гулайым 1 500 сом. Наращивание от 800 до 2 500 сом. Подсказать по свободному времени?';
-      }
-      if (q.includes('запис') || q.includes('жазыл') || q.includes('время') || q.includes('убакыт')) {
-        return isKg
-          ? 'Күн сайын 10:00дөн 20:00гө чейин кабыл алабыз. Сайттагы «Жазылуу» баскычын басып, филиал менен убакытты 30 секундда тандасаңыз болот.'
-          : 'Мы принимаем ежедневно с 10:00 до 20:00. Нажмите кнопку «Записаться» на сайте, чтобы выбрать филиал, мастера и удобное время за 30 секунд.';
-      }
-      return isKg
-        ? 'Рахмат! Баалар 500 сомдон (Стажёр) 2 500 сомго чейин (Art Top Гулайым). Филиалдарыбыз Юнусалиев 173, Чүй 368 жана 5-кичирайондо күн сайын 10:00–20:00 иштейт. Кайсы кызмат сизди кызыктырат?'
-        : 'Спасибо за вопрос! У нас 5 категорий мастеров (гель-лак от 500 до 1 500 сом, наращивание от 800 до 2 500 сом) и филиалы в Бишкеке на Юнусалиева 173, Чуй 368 и в 5 м-н. Какую процедуру хотите подобрать?';
+      return kg
+        ? 'Bonnitto (2019-жылдан бери өз өндүрүшүбүз). Төлөм MBank, Optima, Kaspi аркылуу. Кайсы категория же бутик боюнча жардам берейин?'
+        : 'Bonnitto — собственный пошив в Бишкеке с 2019 года. Оплата: MBank, Optima, Kaspi. Подсказать по конкретной модели, размеру или наличию в бутике?';
     }
 
     function renderChat() {
       const box = document.getElementById('chatMessages');
-      if (state.chatHistory.length === 0) {
-        state.chatHistory.push({ role: 'bot', text: t('chatWelcome') });
-      }
-      box.innerHTML = state.chatHistory.map((m) => {
-        const isUser = m.role === 'user';
-        return `
-          <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
-            <div class="max-w-[85%] px-4 py-3 text-sm leading-relaxed ${isUser ? 'bg-espresso text-ivory' : 'bg-ivory border border-stoneLine text-espresso'}">
-              ${m.text}
-            </div>
-          </div>
-        `;
-      }).join('');
+      if (!state.chatHistory.length) state.chatHistory.push({ role: 'bot', text: t('chatWelcome') });
+      box.innerHTML = state.chatHistory.map((m) => `
+        <div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-[85%] px-4 py-3 text-sm leading-relaxed ${m.role === 'user' ? 'bg-ink text-paper' : 'bg-paper border border-line text-ink'}">${m.text}</div>
+        </div>
+      `).join('');
       box.scrollTop = box.scrollHeight;
 
       const chips = document.getElementById('chatQuickChips');
-      chips.innerHTML = I18N[state.lang].quickChips.map((chip) => `
-        <button type="button" data-quick-chip="${chip}" class="text-[11px] px-2.5 py-1.5 border border-stoneLine bg-stoneSoft/60 hover:border-espresso transition-colors text-espresso">
-          ${chip}
-        </button>
+      chips.innerHTML = I18N[state.lang].quickChips.map((c) => `
+        <button type="button" data-chip="${c}" class="text-[11px] px-2.5 py-1.5 border border-line bg-stoneBg/60 hover:border-ink transition-colors">${c}</button>
       `).join('');
-
-      chips.querySelectorAll('[data-quick-chip]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          sendChatMessage(btn.getAttribute('data-quick-chip'));
-        });
-      });
+      chips.querySelectorAll('[data-chip]').forEach((b) => b.addEventListener('click', () => {
+        const text = b.getAttribute('data-chip');
+        state.chatHistory.push({ role: 'user', text });
+        state.chatHistory.push({ role: 'bot', text: generateAiReply(text) });
+        renderChat();
+      }));
     }
 
-    function sendChatMessage(text) {
-      const clean = text.trim();
-      if (!clean) return;
-      state.chatHistory.push({ role: 'user', text: clean });
-      state.chatHistory.push({ role: 'bot', text: generateAiReply(clean) });
-      renderChat();
-    }
-
-    function openChatDrawer() {
-      renderChat();
-      document.getElementById('chatDrawer').classList.add('open');
-    }
-
-    function closeChatDrawer() {
-      document.getElementById('chatDrawer').classList.remove('open');
-    }
-
-    function setLanguage(lang) {
-      if (state.lang === lang) return;
-      state.lang = lang;
+    function setLang(l) {
+      if (state.lang === l) return;
+      state.lang = l;
       state.chatHistory = [{ role: 'bot', text: t('chatWelcome') }];
-      renderStaticText();
-      renderPricingArea();
+      renderStatic();
+      renderFilters();
+      renderProducts();
       renderBranches();
-      syncBookingSelects();
       renderChat();
     }
 
-    // Event bindings
-    document.getElementById('langRuBtn').addEventListener('click', () => setLanguage('ru'));
-    document.getElementById('langKgBtn').addEventListener('click', () => setLanguage('kg'));
-
-    document.getElementById('headerBookBtn').addEventListener('click', openBookingDrawer);
-    document.getElementById('heroBookBtn').addEventListener('click', openBookingDrawer);
-    document.getElementById('calcBookBtn').addEventListener('click', openBookingDrawer);
-    document.getElementById('closeBookingBtn').addEventListener('click', closeBookingDrawer);
-    document.getElementById('bookingDrawer').addEventListener('click', (e) => {
-      if (e.target.id === 'bookingDrawer') closeBookingDrawer();
+    document.getElementById('langRuBtn').addEventListener('click', () => setLang('ru'));
+    document.getElementById('langKgBtn').addEventListener('click', () => setLang('kg'));
+    document.getElementById('branchStockFilter').addEventListener('change', (e) => {
+      state.branchFilter = e.target.value;
+      renderProducts();
     });
 
-    document.getElementById('navAiBtn').addEventListener('click', openChatDrawer);
-    document.getElementById('heroAiBtn').addEventListener('click', openChatDrawer);
-    document.getElementById('bannerAiBtn').addEventListener('click', openChatDrawer);
-    document.getElementById('floatingAiBtn').addEventListener('click', openChatDrawer);
-    document.getElementById('closeChatBtn').addEventListener('click', closeChatDrawer);
-    document.getElementById('chatDrawer').addEventListener('click', (e) => {
-      if (e.target.id === 'chatDrawer') closeChatDrawer();
+    document.getElementById('openBagBtn').addEventListener('click', () => {
+      renderBag();
+      document.getElementById('bagDrawer').classList.add('open');
     });
+    document.getElementById('closeBagBtn').addEventListener('click', () => document.getElementById('bagDrawer').classList.remove('open'));
+    document.getElementById('bagDrawer').addEventListener('click', (e) => { if (e.target.id === 'bagDrawer') e.target.classList.remove('open'); });
 
-    document.getElementById('bookTier').addEventListener('change', (e) => {
-      state.selectedTierId = e.target.value;
-      renderPricingArea();
-      syncBookingSelects();
-    });
-    document.getElementById('bookService').addEventListener('change', (e) => {
-      state.selectedBase = e.target.value;
-      renderPricingArea();
-      syncBookingSelects();
-    });
-    document.getElementById('bookBranch').addEventListener('change', (e) => {
-      state.selectedBranchId = e.target.value;
-    });
+    document.getElementById('closeProductBtn').addEventListener('click', () => document.getElementById('productDrawer').classList.remove('open'));
+    document.getElementById('productDrawer').addEventListener('click', (e) => { if (e.target.id === 'productDrawer') e.target.classList.remove('open'); });
 
-    document.getElementById('bookingForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('bookName').value.trim();
-      const phone = document.getElementById('bookPhone').value.trim();
-      const date = document.getElementById('bookDate').value;
-      const time = document.getElementById('bookTime').value;
-      const errBox = document.getElementById('bookingError');
-
-      if (!name || !phone || !date) {
-        errBox.textContent = t('bookErrFields');
-        errBox.classList.remove('hidden');
-        return;
-      }
-      errBox.classList.add('hidden');
-
-      const branch = STUDIO_DATA.branches.find((b) => b.id === state.selectedBranchId) || STUDIO_DATA.branches[0];
-      const tier = getTier(state.selectedTierId);
-      const calc = computeTotal(tier, state.selectedBase, state.addons);
-      const priceStr = formatSom(calc.total, calc.hasFrom);
-
-      const receipt = document.getElementById('bookingReceipt');
-      receipt.innerHTML = `
-        <div class="flex justify-between gap-3"><span class="text-taupe">${t('fieldBranch')}</span><span class="text-right font-medium">${branch.title[state.lang]}</span></div>
-        <div class="flex justify-between gap-3"><span class="text-taupe">${t('fieldTier')}</span><span class="text-right font-medium">${tier.name[state.lang]}</span></div>
-        <div class="flex justify-between gap-3"><span class="text-taupe">${t('fieldService')}</span><span class="text-right font-medium">${getBaseServiceLabel(state.selectedBase)}</span></div>
-        <div class="flex justify-between gap-3"><span class="text-taupe">${t('fieldDate')}</span><span class="text-right font-medium">${date}, ${time}</span></div>
-        <div class="flex justify-between gap-3"><span class="text-taupe">${t('fieldName')}</span><span class="text-right font-medium">${name} (${phone})</span></div>
-        <div class="flex justify-between gap-3 pt-2 border-t border-stoneLine"><span class="text-taupe">${t('calcTotalLabel')}</span><span class="font-serif text-xl">${priceStr}</span></div>
-      `;
-
-      const waMsg = encodeURIComponent(
-        `Здравствуйте! Хочу записаться в G. Nails Studio.\nФилиал: ${branch.title.ru}\nМастер: ${tier.name.ru}\nУслуга: ${I18N.ru[state.selectedBase === 'extension' ? 'svcExtension' : state.selectedBase === 'restoration' ? 'svcRestoration' : 'svcGel']}\nДата и время: ${date} в ${time}\nИмя: ${name}\nТелефон: ${phone}`
-      );
-      document.getElementById('waConfirmLink').href = `https://wa.me/${STUDIO_DATA.waNumber}?text=${waMsg}`;
-
-      document.getElementById('bookingForm').classList.add('hidden');
-      document.getElementById('bookingSuccess').classList.remove('hidden');
-    });
-
-    document.getElementById('newBookingBtn').addEventListener('click', () => {
-      document.getElementById('bookingForm').classList.remove('hidden');
-      document.getElementById('bookingSuccess').classList.add('hidden');
-    });
+    function openChat() { renderChat(); document.getElementById('chatDrawer').classList.add('open'); }
+    document.getElementById('navAiBtn').addEventListener('click', openChat);
+    document.getElementById('heroAiBtn').addEventListener('click', openChat);
+    document.getElementById('bannerAiBtn').addEventListener('click', openChat);
+    document.getElementById('floatingAiBtn').addEventListener('click', openChat);
+    document.getElementById('closeChatBtn').addEventListener('click', () => document.getElementById('chatDrawer').classList.remove('open'));
+    document.getElementById('chatDrawer').addEventListener('click', (e) => { if (e.target.id === 'chatDrawer') e.target.classList.remove('open'); });
 
     document.getElementById('chatForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const input = document.getElementById('chatInput');
-      sendChatMessage(input.value);
-      input.value = '';
+      const inp = document.getElementById('chatInput');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      state.chatHistory.push({ role: 'user', text: txt });
+      state.chatHistory.push({ role: 'bot', text: generateAiReply(txt) });
+      inp.value = '';
+      renderChat();
     });
 
-    // Initial render
-    renderStaticText();
-    renderPricingArea();
+    renderStatic();
+    renderFilters();
+    renderProducts();
     renderBranches();
-    syncBookingSelects();
     renderChat();
   </script>
 </body>
